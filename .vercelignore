@@ -1,0 +1,9 @@
+.env
+.env*.local
+node_modules
+.next
+tests
+test-results
+playwright-report
+docs
+scripts

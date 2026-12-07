@@ -3,7 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useTransition } from "react";
-import { ChevronsUpDown, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import {
+  Archive,
+  Bell,
+  CalendarDays,
+  ChevronsUpDown,
+  FileText,
+  Images,
+  Landmark,
+  LayoutDashboard,
+  ListChecks,
+  LogOut,
+  Menu,
+  Mic,
+  Settings,
+  Siren,
+  Users,
+  Wallet,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/components/ui";
 import { BrandMark, BrandName } from "./brand";
@@ -12,7 +30,21 @@ import { selectEdition } from "@/features/editions/select-action";
 import { signOut } from "@/features/auth/actions";
 import type { AppRole } from "@/lib/auth/roles";
 
-const ICONS = { "layout-dashboard": LayoutDashboard, settings: Settings } as const;
+const ICONS = {
+  dashboard: LayoutDashboard,
+  bell: Bell,
+  users: Users,
+  landmark: Landmark,
+  mic: Mic,
+  calendar: CalendarDays,
+  tasks: ListChecks,
+  alert: Siren,
+  image: Images,
+  wallet: Wallet,
+  file: FileText,
+  archive: Archive,
+  settings: Settings,
+} as const;
 
 type Props = {
   role: AppRole;
@@ -21,9 +53,10 @@ type Props = {
   userInitials: string;
   editions: { id: string; label: string }[];
   activeEditionId: string | null;
+  unread: number;
 };
 
-function SidebarContent({ role, roleLabel, userName, userInitials, editions, activeEditionId, onNavigate }: Props & { onNavigate?: () => void }) {
+function SidebarContent({ role, roleLabel, userName, userInitials, editions, activeEditionId, unread, onNavigate }: Props & { onNavigate?: () => void }) {
   const pathname = usePathname();
   const [pending, start] = useTransition();
   return (
@@ -93,7 +126,12 @@ function SidebarContent({ role, roleLabel, userName, userInitials, editions, act
                   >
                     {active && <span className="absolute top-2 bottom-2 -left-3.5 w-[3px] rounded-r bg-gold-500" />}
                     <Icon className={cn("size-[17px]", active ? "text-gold-500" : "text-navy-400")} strokeWidth={1.75} />
-                    {item.label}
+                    <span className="flex-1">{item.label}</span>
+                    {item.href === "/notifications" && unread > 0 && (
+                      <span className="tabular rounded-full bg-gold-500 px-1.5 text-[11px] font-semibold text-navy-900" aria-label={`${unread} non lues`}>
+                        {unread > 99 ? "99+" : unread}
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -133,7 +171,10 @@ export function Sidebar(props: Props) {
           <BrandMark size="sm" />
           <BrandName className="text-[20px]" />
         </div>
-        <span className="grid size-8 place-items-center rounded-full bg-gold-500 text-[11px] font-semibold text-navy-900">{props.userInitials}</span>
+        <Link href="/notifications" className="relative rounded-md p-2 text-white" aria-label={`Notifications${props.unread ? ` (${props.unread} non lues)` : ""}`}>
+          <Bell className="size-5" />
+          {props.unread > 0 && <span className="absolute top-1 right-1 size-2.5 rounded-full bg-gold-500" />}
+        </Link>
       </header>
 
       {open && (

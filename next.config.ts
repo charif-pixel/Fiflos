@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // rendu dynamique classique, pas de pré-rendu statique des pages protégées.
   cacheComponents: false,
   poweredByHeader: false,
+  experimental: {
+    // Import de listes Excel/CSV (5 Mo maximum, vérifié côté serveur)
+    serverActions: { bodySizeLimit: "6mb" },
+  },
+  serverExternalPackages: ["exceljs", "@react-pdf/renderer"],
   turbopack: {
     rules: {
       "*.css": {

@@ -29,3 +29,21 @@ export function daysUntil(date: string | null | undefined, now = new Date()) {
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   return Math.round((target - today) / 86_400_000);
 }
+
+/** Valeur pour <input type="datetime-local"> (heure GMT). */
+export function toLocalInput(iso: string | null | undefined) {
+  return iso ? new Date(iso).toISOString().slice(0, 16) : "";
+}
+/** Saisie datetime-local (GMT) → ISO, ou null. */
+export function fromLocalInput(v: string) {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? new Date(v + ":00Z").toISOString() : null;
+}
+export function formatTime(value: string | null | undefined) {
+  if (!value) return "—";
+  return new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "GMT" }).format(new Date(value));
+}
+export function formatMoney(n: number | string | null | undefined, currency = "XOF") {
+  const v = Number(n ?? 0);
+  const s = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: currency === "XOF" ? 0 : 2 }).format(v);
+  return `${s} ${currency === "XOF" ? "FCFA" : currency}`;
+}
