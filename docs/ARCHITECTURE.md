@@ -262,13 +262,17 @@ Chaque phase se termine par : tests (unitaires, e2e, RLS), vérification mobile,
 | **8. Tableau de bord et archives** | Indicateurs et graphiques réels, clôture et archivage d'une édition, consultation en lecture seule, export complet | Statistiques identiques aux données ; édition archivée non modifiable |
 | **9. Finalisation** | Audit de sécurité, performance, accessibilité, documentation d'exploitation, mise en production | Application prête pour l'équipe |
 
-## 8. Points à valider
+## 8. Choix par défaut retenus (modifiables)
 
-1. **Architecture et choix techniques** ci-dessus.
-2. **Matrice des permissions** (section 4) : à ajuster si besoin.
-3. **Accès base de données** pour les migrations : mot de passe de la base, jeton d'accès Supabase, ou exécution manuelle du SQL par vos soins.
-4. **Premier administrateur** : quelle adresse e-mail ?
-5. **Commissions** de l'édition en cours (noms), pour les créer dès la phase 0 via l'interface.
-6. **Devise** du budget (FCFA, EUR, USD…) et **fuseau horaire** du forum.
-7. **Hébergement** : Vercel (recommandé) ou autre.
-8. **Langue** : interface uniquement en français ?
+| Sujet | Choix |
+|---|---|
+| Architecture et permissions | Telles que décrites ci-dessus |
+| Accès base pour les migrations | Jeton d'accès personnel Supabase, saisi via formulaire sécurisé (jamais dans la conversation) |
+| Premier administrateur | Compte e-mail du propriétaire du projet |
+| Devise | Franc CFA (FCFA), sans décimales |
+| Fuseau horaire | UTC+1 (Afrique de l'Ouest et du Centre), paramétrable par édition |
+| Commissions initiales | Protocole, Logistique, Communication, Programme, Partenariats, Accueil (modifiables dans les paramètres) |
+| Hébergement | Vercel |
+| Langue | Français uniquement |
+
+Les maquettes visuelles sont dans `docs/maquettes/` (données d'illustration uniquement, absentes de l'application réelle).
