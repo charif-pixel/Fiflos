@@ -1,0 +1,8 @@
+# Variables d'environnement locales (contiennent des secrets)
+.env
+.env*.local
+
+# Next.js
+node_modules/
+.next/
+out/
