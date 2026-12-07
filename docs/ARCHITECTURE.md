@@ -10,11 +10,10 @@
 | Contrainte | Conséquence pour l'architecture |
 |---|---|
 | Accès réservé, aucune inscription publique | Inscriptions désactivées dans Supabase Auth ; comptes créés **uniquement** par invitation d'un administrateur (côté serveur, clé secrète). |
-| 8 rôles, dont un rôle par commission | Rôle global sur le profil + appartenance aux commissions. Permissions vérifiées **3 fois** : interface (masquage), serveur (Server Actions), base (RLS). |
+| 7 rôles, dont un rôle par commission | Rôle global sur le profil + appartenance aux commissions. Permissions vérifiées **3 fois** : interface (masquage), serveur (Server Actions), base (RLS). |
 | Données sensibles (protocole, finance) | Tables séparées avec des règles RLS strictes. Une donnée protocolaire ou financière n'est jamais renvoyée à un rôle non autorisé, même par appel direct à l'API. |
 | Réutilisable d'une édition à l'autre, sans mélange | Table `editions` ; **chaque** table métier porte `edition_id NOT NULL`. Une édition archivée passe en lecture seule (RLS). |
 | Statistiques réelles | Calculs faits en SQL (vues et fonctions), jamais en dur dans l'interface. |
-| Régie en direct | Supabase Realtime sur le programme et les alertes ; interface plein écran à fort contraste. |
 | Notifications et rappels | Table `notifications` alimentée par des triggers PostgreSQL + tâches planifiées `pg_cron` (échéances, retards). |
 | Historique financier | Journal d'audit alimenté par des triggers (impossible à contourner depuis l'application). |
 | Fichiers (photos, contrats, justificatifs) | Supabase Storage, compartiments **privés**, accès par URL signée à durée limitée. |
@@ -37,7 +36,7 @@ Supabase
    ├─ Auth       (e-mail + mot de passe, invitations, réinitialisation)
    ├─ PostgreSQL (tables, RLS, triggers, vues statistiques, pg_cron)
    ├─ Storage    (compartiments privés + politiques)
-   └─ Realtime   (régie, notifications)
+   └─ Realtime   (notifications)
 ```
 
 **Bibliothèques retenues**
@@ -81,7 +80,7 @@ Conventions : clé primaire `id uuid`, colonnes `created_at`, `updated_at`, `cre
 | ⊕ `audit_log` | table_name, record_id, action, old_data jsonb, new_data jsonb, actor_id, at |
 | ⊕ `app_settings` | clé/valeur (délais de rappel, etc.) |
 
-Enum `app_role` : `admin`, `direction`, `commission_lead`, `member`, `protocol`, `finance`, `communication`, `control_room`.
+Enum `app_role` : `admin`, `direction`, `commission_lead`, `member`, `protocol`, `finance`, `communication`.
 
 ### 3.2 Invités et protocole
 
@@ -100,10 +99,9 @@ Les données sensibles du protocole sont isolées dans `protocol_profiles` : un 
 |---|---|
 | `speakers` | edition_id, guest_id (facultatif), full_name, photo_path, bio, title_function, institution, country, topic, email, phone, **confirmation_status** |
 | `rooms` | edition_id, name, capacity, location |
-| `sessions` | edition_id, **type** (`conference`, `panel`, `ceremonie`, `pause`, `atelier`), title, description, room_id, starts_at, ends_at, position, moderator_id → speakers, **live_status** (`a_venir`, `en_cours`, `termine`, `reporte`, `annule`), actual_start_at, actual_end_at, delay_minutes |
+| `sessions` | edition_id, **type** (`conference`, `panel`, `ceremonie`, `pause`, `atelier`), title, description, room_id, starts_at, ends_at, position, moderator_id → speakers, **status** (`prevu`, `confirme`, `reporte`, `annule`) |
 | `session_speakers` | session_id, speaker_id, role (`intervenant`, `moderateur`), speaking_order, is_present, checked_in_at |
 | `speaker_documents` | speaker_id, file_path, label |
-| `live_messages` | edition_id, session_id (facultatif), kind (`info`, `changement`, `alerte`), message, is_resolved |
 
 ### 3.4 Tâches, préparatifs et urgences
 
@@ -162,21 +160,20 @@ profiles 1─n notifications
 
 L = lecture, E = écriture (créer/modifier), S = suppression, — = aucun accès.
 
-| Module | Admin | Direction | Resp. commission | Membre | Protocole | Finance | Communication | Régie |
-|---|---|---|---|---|---|---|---|---|
-| Tableau de bord | L (complet) | L (complet) | L (sa commission) | L (ses tâches) | L (protocole) | L (budget) | L (médias) | L (programme) |
-| Invités | LES | LE | L | L | LE | — | L | L |
-| Protocole | LES | L | — | — | LES | — | — | L (arrivées, placement) |
-| Intervenants | LES | LE | L | L | L | — | LE | L |
-| Programme | LES | LE | L | L | L | — | L | LE (statut en direct) |
-| Tâches | LES | LES | LES (sa commission) | L + E statut/commentaires (ses tâches) | ses tâches | ses tâches | ses tâches | ses tâches |
-| Préparatifs / urgences | LES | LES | L + signaler (sa commission) | signaler | signaler | signaler | signaler | signaler |
-| Médiathèque | LES | L | L | L (visibilité « tous ») | L | — | LES | L |
-| Régie en direct | LES | L | — | — | L | — | — | LES |
-| Budget | LES | L | — | — | — | LES | — | — |
-| Documents | LES | LE | L (interne) | L (interne) | LE (protocolaires) | LE (contrats) | L (interne) | — |
-| Archives | LES | L | L (limité à son rôle) | — | L (limité) | L (limité) | L (limité) | — |
-| Utilisateurs / paramètres | LES | L | — | — | — | — | — | — |
+| Module | Admin | Direction | Resp. commission | Membre | Protocole | Finance | Communication |
+|---|---|---|---|---|---|---|---|
+| Tableau de bord | L (complet) | L (complet) | L (sa commission) | L (ses tâches) | L (protocole) | L (budget) | L (médias) |
+| Invités | LES | LE | L | L | LE | — | L |
+| Protocole | LES | L | — | — | LES | — | — |
+| Intervenants | LES | LE | L | L | L | — | LE |
+| Programme | LES | LE | L | L | L | — | L |
+| Tâches | LES | LES | LES (sa commission) | L + E statut/commentaires (ses tâches) | ses tâches | ses tâches | ses tâches |
+| Préparatifs / urgences | LES | LES | L + signaler (sa commission) | signaler | signaler | signaler | signaler |
+| Médiathèque | LES | L | L | L (visibilité « tous ») | L | — | LES |
+| Budget | LES | L | — | — | — | LES | — |
+| Documents | LES | LE | L (interne) | L (interne) | LE (protocolaires) | LE (contrats) | L (interne) |
+| Archives | LES | L | L (limité à son rôle) | — | L (limité) | L (limité) | L (limité) |
+| Utilisateurs / paramètres | LES | L | — | — | — | — | — |
 
 **Mise en œuvre**
 
@@ -206,7 +203,6 @@ filfos/
 │  │  │  ├─ taches/          # ?vue=tableau|kanban|calendrier|commission
 │  │  │  ├─ preparatifs/
 │  │  │  ├─ mediatheque/
-│  │  │  ├─ regie/           # plein écran, temps réel
 │  │  │  ├─ budget/
 │  │  │  ├─ documents/
 │  │  │  ├─ archives/
@@ -240,7 +236,6 @@ Chaque module est autonome dans `features/<module>` : les ajouts futurs n'impact
 | Mélange des éditions | Moyen | `edition_id NOT NULL` + contrôle RLS ; édition sélectionnée côté serveur (cookie), jamais déduite du navigateur seul. |
 | Fichiers volumineux (vidéos) | Moyen | Envoi direct du navigateur vers Storage par URL signée ; limite de taille configurable (offre Supabase gratuite : 50 Mo par fichier). |
 | Imports Excel mal formés | Moyen | Aperçu avant import, correspondance des colonnes, rapport ligne par ligne, détection des doublons (e-mail, nom + organisation). |
-| Régie le jour J : réseau instable | Moyen | Reconnexion automatique de Realtime, chronomètre calculé localement à partir de l'heure de début réelle, indicateur « connexion perdue ». |
 | Envoi d'e-mails (invitations de comptes) | Moyen | Le service d'e-mail intégré à Supabase est très limité en volume. Pour la production : configurer un SMTP (Resend, Brevo, ou le SMTP de l'organisation). |
 | Sauvegardes | Moyen | Offre gratuite : pas de sauvegarde quotidienne récupérable. Recommandation : offre Pro pendant la période du forum, + export complet (Excel/CSV) depuis les paramètres. |
 | Fuseau horaire | Faible | Dates stockées en UTC (`timestamptz`), affichées dans le fuseau de l'édition. |
@@ -258,19 +253,21 @@ Chaque phase se termine par : tests (unitaires, e2e, RLS), vérification mobile,
 | **4. Préparatifs et notifications** | Tableau des retards, urgences, blocages ; centre de notifications ; rappels planifiés | Une urgence signalée notifie immédiatement le responsable |
 | **5. Budget** | Catégories, fournisseurs, dépenses, justificatifs, synthèse, graphiques, historique | Dépassement détecté automatiquement ; module invisible hors Finance/Direction/Admin |
 | **6. Médiathèque et documents** | Dossiers, envoi, prévisualisation, téléchargement, recherche, confidentialité | Un document confidentiel est inaccessible même via son lien |
-| **7. Régie en direct** | Panel en cours / suivant, chronomètre, présence des intervenants, retards, alertes, temps réel | Deux écrans synchronisés en temps réel |
-| **8. Tableau de bord et archives** | Indicateurs et graphiques réels, clôture et archivage d'une édition, consultation en lecture seule, export complet | Statistiques identiques aux données ; édition archivée non modifiable |
-| **9. Finalisation** | Audit de sécurité, performance, accessibilité, documentation d'exploitation, mise en production | Application prête pour l'équipe |
+| **7. Tableau de bord et archives** | Indicateurs et graphiques réels, clôture et archivage d'une édition, consultation en lecture seule, export complet | Statistiques identiques aux données ; édition archivée non modifiable |
+| **8. Finalisation** | Audit de sécurité, performance, accessibilité, documentation d'exploitation, mise en production | Application prête pour l'équipe |
 
-## 8. Choix par défaut retenus (modifiables)
+## 8. Choix retenus (modifiables)
+
+> Module « Régie en direct » et rôle « Régie » supprimés à la demande du client.
 
 | Sujet | Choix |
 |---|---|
 | Architecture et permissions | Telles que décrites ci-dessus |
 | Accès base pour les migrations | Jeton d'accès personnel Supabase, saisi via formulaire sécurisé (jamais dans la conversation) |
-| Premier administrateur | Compte e-mail du propriétaire du projet |
+| Administrateurs | 2 comptes administrateurs créés dans Supabase Auth (mots de passe hors dépôt) |
+| Comptes | Un compte nominatif par personne (pas de compte partagé) |
 | Devise | Franc CFA (FCFA), sans décimales |
-| Fuseau horaire | UTC+1 (Afrique de l'Ouest et du Centre), paramétrable par édition |
+| Fuseau horaire | GMT (UTC+0), paramétrable par édition |
 | Commissions initiales | Protocole, Logistique, Communication, Programme, Partenariats, Accueil (modifiables dans les paramètres) |
 | Hébergement | Vercel |
 | Langue | Français uniquement |
