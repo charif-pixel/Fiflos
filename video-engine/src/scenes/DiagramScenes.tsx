@@ -218,7 +218,7 @@ export const ProcessScene: React.FC<{ scene: SceneOf<"process"> }> = ({ scene })
         }}
       >
         {scene.steps.map((s, i) => (
-          <ProcessStep key={i} index={i} step={s} last={i === n - 1} vertical={vertical} active={stepIsActive(scene.steps, i, active)} />
+          <ProcessStep key={i} index={i} step={s} nextCue={scene.steps[i + 1]?.cue ?? i + 1} last={i === n - 1} vertical={vertical} active={stepIsActive(scene.steps, i, active)} />
         ))}
       </div>
     </div>
@@ -234,15 +234,18 @@ function stepIsActive(steps: { cue?: number }[], i: number, active: number) {
 const ProcessStep: React.FC<{
   index: number;
   step: { label: string; detail?: string; cue?: number };
+  nextCue: number;
   last: boolean;
   vertical: boolean;
   active: boolean;
-}> = ({ index, step, last, vertical, active }) => {
+}> = ({ index, step, nextCue, last, vertical, active }) => {
   const theme = useTheme();
   const { u } = useLayout();
   const at = useCueFrame(step.cue, index);
   const p = useAppear(at);
-  const link = useProgress(at + 10, 16);
+  // le trait vers l'étape suivante se dessine quand celle-ci apparaît
+  const nextAt = useCueFrame(nextCue, index + 1);
+  const link = useProgress(nextAt - 6, 12);
   const color = [theme.accent, theme.accent3, theme.accent2][index % 3];
   return (
     <div style={{ flex: 1, position: "relative", opacity: Math.min(1, p * 1.3), transform: `translateY(${(1 - p) * 40 * u}px)` }}>
