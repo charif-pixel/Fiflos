@@ -21,9 +21,9 @@ export function BudgetChart({ data }: { data: { name: string; planned: number; s
             formatter={(v, n) => [full(Number(v)), n]}
             contentStyle={{ borderRadius: 8, border: "1px solid #e4e7ec", fontSize: 12.5, color: "#101828" }}
           />
-          <Legend verticalAlign="top" align="left" iconType="circle" wrapperStyle={{ fontSize: 12.5, color: "#344054", paddingBottom: 8 }} />
-          <Bar dataKey="planned" name="Prévu" fill={SERIES.blue} radius={[0, 4, 4, 0]} maxBarSize={18} />
-          <Bar dataKey="spent" name="Dépensé (engagé + payé)" fill={SERIES.gold} radius={[0, 4, 4, 0]} maxBarSize={18} />
+          <Legend itemSorter={null} verticalAlign="top" align="left" iconType="circle" wrapperStyle={{ fontSize: 12.5, color: "#344054", paddingBottom: 8 }} />
+          <Bar isAnimationActive={false} dataKey="planned" name="Prévu" fill={SERIES.blue} radius={[0, 4, 4, 0]} maxBarSize={18} />
+          <Bar isAnimationActive={false} dataKey="spent" name="Dépensé (engagé + payé)" fill={SERIES.gold} radius={[0, 4, 4, 0]} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>
     </div>

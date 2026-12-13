@@ -100,7 +100,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const tasks = tasksRes.data ?? [];
   const incidents = incidentsRes.data ?? [];
   const commissions = commissionsRes.data ?? [];
-  const myCommissions = (myComRes.data ?? []).map((r) => r.commissions);
+  const memberOf = (myComRes.data ?? []).map((r) => r.commissions);
+  const myCommissions = [...memberOf, ...commissions.filter((c) => c.lead_id === me.id && !memberOf.some((m) => m.id === c.id))].sort((a, b) => a.name.localeCompare(b.name, "fr"));
   const d = (x: { due_date: string | null }) => daysUntil(x.due_date);
   const done = tasks.filter((t) => t.status === "termine");
   const open = tasks.filter((t) => t.status !== "termine");
@@ -267,7 +268,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <CardHeader title="Mes commissions" />
                 <div className="p-5">
                   {myCommissions.length === 0 ? (
-                    <p className="text-[13.5px] text-muted">Vous n&apos;êtes membre d&apos;aucune commission pour cette édition.</p>
+                    <p className="text-[13.5px] text-muted">Vous ne faites partie d&apos;aucune commission pour cette édition.</p>
                   ) : (
                     <ul className="flex flex-col gap-2">
                       {myCommissions.map((c) => (

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { EDITION_COOKIE } from "@/lib/editions";
 import { dbError, str, zodError, type ActionResult } from "@/lib/actions";
 
@@ -67,7 +68,8 @@ export async function createEdition(_: ActionResult | null, form: FormData): Pro
       await supabase.from("commissions").insert(names.map((name) => ({ name, edition_id: data.id, created_by: me.id })));
     }
   }
-  if (parsed.data.is_current) {
+  // l'auteur travaille ensuite sur l'édition qu'il vient de créer
+  {
     (await cookies()).set(EDITION_COOKIE, data.id, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 31536000 });
   }
   revalidatePath("/", "layout");
@@ -101,8 +103,33 @@ export async function deleteEdition(id: string): Promise<ActionResult> {
   await requireRole(["admin"]);
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "Édition invalide." };
   const supabase = await createClient();
-  const { error } = await supabase.from("editions").delete().eq("id", id);
-  if (error) return { ok: false, error: dbError(error, "Impossible de supprimer l'édition.") };
+  const files = await editionFiles(id);
+  const { error, count } = await supabase.from("editions").delete({ count: "exact" }).eq("id", id);
+  if (error || !count) return { ok: false, error: dbError(error, "Impossible de supprimer l'édition.") };
+  // Fichiers stockés de l'édition (chemins préfixés par son identifiant) : suppression côté serveur.
+  const admin = createAdminClient();
+  for (const [bucket, paths] of Object.entries(files)) {
+    for (let i = 0; i < paths.length; i += 500) await admin.storage.from(bucket).remove(paths.slice(i, i + 500));
+  }
   revalidatePath("/", "layout");
-  return { ok: true, message: "Édition supprimée." };
+  return { ok: true, message: "Édition et fichiers associés supprimés." };
+}
+
+/** Liste les fichiers stockés rattachés à une édition (tous compartiments). */
+async function editionFiles(editionId: string) {
+  const admin = createAdminClient();
+  const out: Record<string, string[]> = { photos: [], attachments: [], media: [], documents: [], receipts: [] };
+  for (const bucket of Object.keys(out)) {
+    const walk = async (prefix: string, depth: number): Promise<void> => {
+      if (depth > 4) return;
+      const { data } = await admin.storage.from(bucket).list(prefix, { limit: 1000 });
+      for (const item of data ?? []) {
+        const path = `${prefix}/${item.name}`;
+        if (item.id) out[bucket].push(path);
+        else await walk(path, depth + 1);
+      }
+    };
+    await walk(editionId, 0);
+  }
+  return out;
 }

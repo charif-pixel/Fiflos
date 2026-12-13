@@ -27,6 +27,16 @@ export function SubmitButton({
   );
 }
 
+/** Les fenêtres modales sont dans la « top layer » : on y remonte la zone des messages pour qu'ils restent visibles. */
+function raiseToaster() {
+  const host = document.querySelector<HTMLElement>("section[data-react-aria-top-layer]");
+  if (!host || typeof host.showPopover !== "function") return;
+  host.setAttribute("popover", "manual");
+  host.classList.add("toaster-host");
+  if (host.matches(":popover-open")) host.hidePopover();
+  host.showPopover();
+}
+
 export function Modal({
   open,
   onClose,
@@ -46,7 +56,10 @@ export function Modal({
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      raiseToaster();
+    }
     if (!open && d.open) d.close();
   }, [open]);
   return (

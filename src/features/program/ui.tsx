@@ -215,6 +215,7 @@ function RoomForm({ room, onDone }: { room?: Room; onDone: () => void }) {
 export function RoomsButton({ rooms }: { rooms: Room[] }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
+  const [formKey, setFormKey] = useState(0);
   const router = useRouter();
   return (
     <>
@@ -261,7 +262,7 @@ export function RoomsButton({ rooms }: { rooms: Room[] }) {
           )}
           <div>
             <p className="mb-2 text-[13px] font-medium">Nouvelle salle</p>
-            <RoomForm onDone={() => undefined} key={rooms.length} />
+            <RoomForm onDone={() => setFormKey((k) => k + 1)} key={formKey} />
           </div>
         </div>
       </Modal>

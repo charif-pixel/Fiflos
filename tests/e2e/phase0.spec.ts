@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { adminClient } from "../rls/helpers";
 import { readState } from "./shared";
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -7,6 +8,9 @@ async function shot(page: Page, name: string) {
 }
 
 async function login(page: Page, email: string, password: string, expectSuccess = true) {
+  // sélectionne l'édition de test par cookie (l'édition de référence réelle n'est pas modifiée)
+  const { data } = await adminClient().from("editions").select("id").eq("name", "Forum 2027 (test automatisé)").maybeSingle();
+  if (data) await page.context().addCookies([{ name: "filfos_edition", value: data.id, url: "http://localhost:3000" }]);
   await page.goto("/connexion");
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(password);
@@ -47,6 +51,8 @@ test.describe.serial("Phase 0 — fondations", () => {
     await page.getByLabel("Date de fin").fill("2027-03-12");
     await page.getByLabel("Ville").fill("Niamey");
     await page.getByLabel("Pays").fill("Niger");
+    // ne jamais remplacer l'édition de référence réelle pendant les tests
+    await page.getByLabel(/Édition de référence/).uncheck();
     await page.getByRole("button", { name: "Créer l'édition" }).click();
     await expect(page.getByText("Édition créée.")).toBeVisible();
     await expect(page.getByRole("heading", { name: EDITION })).toBeVisible();

@@ -224,7 +224,7 @@ export function Kanban({ tasks, readOnly }: { tasks: TaskLite[]; readOnly: boole
               const id = e.dataTransfer.getData("text/task");
               if (id) move(id, col);
             }}
-            className={cn("flex w-72 shrink-0 flex-col rounded-xl border border-line bg-surface", over === col && "border-navy-400 bg-navy-50")}
+            className={cn("flex w-64 min-w-64 flex-1 shrink-0 flex-col rounded-xl border border-line bg-surface", over === col && "border-navy-400 bg-navy-50")}
           >
             <header className="flex items-center gap-2 px-3 py-2.5">
               <span className="size-2.5 rounded-full" style={{ background: TASK_STATUS_COLOR[col] }} />
@@ -366,7 +366,7 @@ export function TaskDetail({
               <b>Blocage :</b> {task.blocked_reason}
             </p>
           )}
-          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-surface p-3 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-surface p-3">
             <div><dt className="text-[12px] text-muted">Responsable</dt><dd className="font-medium">{task.assigneeName ?? "Non attribuée"}</dd></div>
             <div><dt className="text-[12px] text-muted">Commission</dt><dd className="font-medium">{task.commissionName ?? "—"}</dd></div>
             <div><dt className="text-[12px] text-muted">Échéance</dt><dd className="font-medium"><DueLabel date={task.due_date} status={task.status} /></dd></div>

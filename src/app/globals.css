@@ -52,3 +52,15 @@ dialog::backdrop {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Zone des messages remontée au-dessus des fenêtres modales (voir Modal). */
+section.toaster-host[popover] {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}

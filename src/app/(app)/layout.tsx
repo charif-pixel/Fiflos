@@ -27,7 +27,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         activeEditionId={active?.id ?? null}
         unread={unread.count ?? 0}
       />
-      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+      <main id="contenu" className="flex min-w-0 flex-1 flex-col">{children}</main>
     </div>
   );
 }
