@@ -105,3 +105,9 @@ describe("sous-titres", () => {
     expect(c.join(" ")).toBe(t);
   });
 });
+describe("sous-titres (coupes)", () => {
+  it("ne finit pas un morceau sur un petit mot", () => {
+    const t = "Retiens : avec les douzièmes, les administrations reçoivent chaque mois le douzième de leur dotation de l'année précédente. Et les lois rectificatives sont obligatoirement soumises à la ratification du Parlement.";
+    for (const c of subtitleChunks(t, 110)) expect(c).not.toMatch(/\s(de|la|le|du|leur)$/);
+  });
+});

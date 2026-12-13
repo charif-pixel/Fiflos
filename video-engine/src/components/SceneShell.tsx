@@ -72,6 +72,8 @@ const SourceBadge: React.FC = () => {
  * de préférence après une ponctuation. Chaque morceau reste affiché pendant
  * une part de la durée proportionnelle à sa longueur.
  */
+const SMALL_WORDS = /^(de|du|des|la|le|les|l'|d'|un|une|à|au|aux|et|ou|en|par|pour|sur|dans|avec|son|sa|ses|leur|leurs|ce|cette|qui|que|ne|se)$/i;
+
 export function subtitleChunks(text: string, maxChars: number): string[] {
   if (text.length <= maxChars) return [text];
   const words = text.split(/\s+/);
@@ -80,8 +82,12 @@ export function subtitleChunks(text: string, maxChars: number): string[] {
   for (const w of words) {
     const next = cur ? `${cur} ${w}` : w;
     if (next.length > maxChars && cur) {
-      chunks.push(cur);
-      cur = w;
+      // ne jamais finir un morceau sur un petit mot (« de », « la », « l' »…)
+      const parts = cur.split(" ");
+      const carry: string[] = [];
+      while (parts.length > 1 && SMALL_WORDS.test(parts[parts.length - 1])) carry.unshift(parts.pop()!);
+      chunks.push(parts.join(" "));
+      cur = [...carry, w].join(" ");
     } else {
       cur = next;
       // coupe naturelle après une ponctuation forte si le morceau est déjà bien rempli
