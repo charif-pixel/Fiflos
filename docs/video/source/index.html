@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FILFOS — film de présentation</title>
+<style>
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:InterV;src:url(inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:InterV;src:url(inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:InterV;src:url(inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:InterV;src:url(inter-latin-700-normal.woff2);font-weight:700}
+:root{
+  --n950:#07152a;--n900:#0b1f3a;--n800:#132b4d;--n700:#1c3a63;--n600:#2c4c78;--n400:#7f93b2;--n300:#a9b7cd;--n200:#c9d3e3;--n100:#e8edf5;--n50:#f3f6fa;
+  --g600:#9c7d30;--g500:#b8963e;--g300:#d9b969;--g100:#f6efdd;
+  --surface:#f6f7f9;--line:#e4e7ec;--ink:#101828;--muted:#667085;
+  --ok:#1f7a4d;--okbg:#e7f3ec;--warn:#93600f;--warnbg:#fbf1e1;--bad:#b42318;--badbg:#fbeae8;
+  --s-green:#2f9e6e;--s-blue:#3a6fb5;--s-gold:#c28a2c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--n950)}
+body{font-family:InterV,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.serif{font-family:Corm,serif;font-variant-numeric:lining-nums}
+.ico{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* fond */
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 50%,#10284a 0%,var(--n950) 70%)}
+#glow1,#glow2{position:absolute;border-radius:50%;filter:blur(120px)}
+#glow1{width:900px;height:900px;background:rgba(184,150,62,.16)}
+#glow2{width:1100px;height:1100px;background:rgba(58,111,181,.16)}
+#dots{position:absolute;inset:-60px;background-image:radial-gradient(rgba(201,211,227,.10) 1.4px,transparent 1.6px);background-size:44px 44px}
+.scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+/* textes des scènes fonctionnelles */
+.cap{position:absolute;left:130px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:21px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g300);display:flex;align-items:center;gap:16px}
+.eyebrow .num{font-variant-numeric:lining-nums;font-family:Corm;font-size:30px;letter-spacing:0;color:var(--g500)}
+.eyebrow .bar{width:44px;height:2px;background:var(--g500)}
+.title{font-family:Corm;font-weight:600;font-size:80px;line-height:1.02;margin-top:28px;letter-spacing:-.005em}
+.title em{font-style:italic;font-weight:500;color:var(--g300)}
+.sub{font-size:25px;line-height:1.55;color:var(--n200);margin-top:30px;max-width:520px}
+/* panneau d'interface */
+.panel{position:absolute;left:760px;top:140px;width:1040px;height:800px;background:var(--surface);border-radius:26px;box-shadow:0 50px 120px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;color:var(--ink)}
+.phead{height:96px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.phead h3{font-family:Corm;font-weight:600;font-size:38px;color:var(--n900)}
+.phead .crumb{font-size:15px;color:var(--muted);margin-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-size:15px;font-weight:600;padding:6px 14px}
+.chip.n{background:var(--n100);color:var(--n800)}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.warn{background:var(--warnbg);color:var(--warn)}
+.chip.bad{background:var(--badbg);color:var(--bad)}
+.chip.g{background:var(--g100);color:var(--g600)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;font-size:16px;font-weight:600;padding:12px 20px}
+.btn.primary{background:var(--n900);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px}
+.kpi{padding:22px 24px}
+.kpi .l{font-size:15px;color:var(--muted)}
+.kpi .v{font-size:38px;font-weight:700;color:var(--n900);margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:20px;color:var(--muted);font-weight:500}
+.ctitle{font-size:19px;font-weight:600;color:var(--n900)}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--n900);background:var(--g300);border:2px solid #fff}
+.legend{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.toast{position:absolute;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(7,21,42,.25);border:1px solid var(--line);padding:16px 20px;display:flex;gap:14px;align-items:center;font-size:17px;font-weight:500}
+.toast .dot{width:34px;height:34px;border-radius:50%;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:16px 24px;border-bottom:1px solid var(--line)}
+td{font-size:17px;padding:0 24px;height:74px;border-bottom:1px solid var(--line)}
+td .nm{font-weight:600;color:var(--n900)}
+td .sm{font-size:14px;color:var(--muted);margin-top:3px}
+.cursor{position:absolute;width:38px;height:38px;color:var(--n900);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));z-index:50}
+.cursor svg{fill:#fff;stroke:var(--n900);stroke-width:1.6}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="glow1"></div><div id="glow2"></div><div id="dots"></div>
+
+  <!-- 1. Ouverture -->
+  <section class="scene" id="s1">
+    <div class="abs" style="left:0;right:0;top:390px;text-align:center">
+      <div class="serif" data-in="0.5" data-a="words" style="font-size:92px;font-weight:600;line-height:1.1">Un grand événement,</div>
+      <div class="serif" data-in="1.6" data-a="words" style="font-size:92px;font-weight:500;font-style:italic;color:var(--g300);line-height:1.15">c'est des milliers de détails.</div>
+    </div>
+    <div class="abs" data-in="2.6" data-a="growX" style="left:860px;top:690px;width:200px;height:2px;background:var(--g500)"></div>
+  </section>
+
+  <!-- 2. Le désordre -->
+  <section class="scene" id="s2">
+    <div id="chaos"></div>
+    <div class="abs" style="left:0;right:0;top:470px;text-align:center">
+      <div class="serif" id="s2q" style="font-size:84px;font-weight:600">Et si tout tenait <em style="color:var(--g300);font-weight:500">au même endroit</em> ?</div>
+    </div>
+  </section>
+
+  <!-- 3. Logo -->
+  <section class="scene" id="s3">
+    <div class="abs" id="ring" style="left:810px;top:250px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(217,185,105,.35)"></div>
+    <div class="abs" id="logo" style="left:880px;top:320px;width:160px;height:160px;border-radius:36px;border:2.5px solid var(--g500);display:flex;align-items:center;justify-content:center;background:rgba(184,150,62,.08)">
+      <span class="serif" style="font-size:108px;font-weight:600;color:var(--g300);line-height:1;margin-top:-6px">F</span>
+    </div>
+    <div class="abs serif" id="wordmark" style="left:0;right:0;top:560px;text-align:center;font-size:132px;font-weight:600;letter-spacing:.14em;padding-left:.14em"></div>
+    <div class="abs" data-in="2.2" style="left:0;right:0;top:735px;text-align:center;font-size:30px;color:var(--n200);letter-spacing:.02em">Tout votre événement. <span style="color:var(--g300)">Une seule plateforme.</span></div>
+  </section>
+
+  <!-- 4. Tableau de bord -->
+  <section class="scene" id="s4">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">01</span><span class="bar"></span>Tableau de bord</div>
+      <div class="title" data-in="0.4">Tout l'événement, <em>d'un coup d'œil.</em></div>
+      <div class="sub" data-in="0.7">Indicateurs à jour, avancement de chaque commission, échéances de la semaine.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Tableau de bord</h3></div><span class="chip g">J-24 · ouverture le 12 mars</span></div>
+      <div class="abs" style="left:36px;right:36px;top:126px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+        <div class="card kpi" data-in="0.6" data-a="pop"><div class="l">Invités confirmés</div><div class="v"><span data-count="412" data-cin="0.8">0</span> <small>/ 480</small></div></div>
+        <div class="card kpi" data-in="0.75" data-a="pop"><div class="l">Tâches terminées</div><div class="v"><span data-count="78" data-cin="0.95">0</span> %</div></div>
+        <div class="card kpi" data-in="0.9" data-a="pop"><div class="l">Budget engagé</div><div class="v"><span data-count="64" data-cin="1.1">0</span> %</div></div>
+        <div class="card kpi" data-in="1.05" data-a="pop"><div class="l">Sessions programmées</div><div class="v"><span data-count="36" data-cin="1.25">0</span></div></div>
+      </div>
+      <div class="card abs" data-in="1.2" style="left:36px;top:290px;width:600px;height:480px;padding:26px 28px">
+        <div class="ctitle">Avancement par commission</div>
+        <div class="legend" style="margin-top:12px"><span><i style="background:var(--s-green)"></i>Terminé</span><span><i style="background:var(--s-blue)"></i>En cours</span><span><i style="background:var(--s-gold)"></i>À faire</span></div>
+        <div id="cbars" style="margin-top:24px"></div>
+      </div>
+      <div class="card abs" data-in="1.5" style="left:656px;top:290px;width:348px;height:480px;padding:26px 24px">
+        <div class="ctitle">Échéances · 7 jours</div>
+        <div id="deadlines" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Invités et protocole -->
+  <section class="scene" id="s5">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">02</span><span class="bar"></span>Invités et protocole</div>
+      <div class="title" data-in="0.4">Chaque invité, <em>parfaitement accueilli.</em></div>
+      <div class="sub" data-in="0.7">Listes, confirmations, délégations, accueil et chauffeurs. Import et export Excel.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Invités et participants</h3></div>
+        <div style="display:flex;gap:12px"><span class="btn ghost" id="btnImport"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" data-i="file-spreadsheet"></svg>Importer</span><span class="btn primary">+ Nouvel invité</span></div></div>
+      <div class="abs" style="left:36px;right:36px;top:124px" >
+        <div class="card" style="overflow:hidden">
+          <table><thead><tr><th>Invité</th><th>Catégorie</th><th>Invitation</th><th>Présence</th></tr></thead><tbody id="guests"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="card abs" id="deleg" style="left:1330px;top:690px;width:520px;padding:24px 26px;color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.4)">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:12px;background:var(--n100);color:var(--n800);display:flex;align-items:center;justify-content:center"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" data-i="landmark"></svg></span>
+        <div><div style="font-weight:700;color:var(--n900);font-size:18px">Délégation · Ministère des Affaires sociales</div><div style="font-size:14px;color:var(--muted)">Protocole · niveau VIP</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;font-size:15px">
+        <div><div style="color:var(--muted)">Arrivée</div><div style="font-weight:600">Aéroport · 11 mars, 14:30</div></div>
+        <div><div style="color:var(--muted)">Chauffeur</div><div style="font-weight:600">Ibrahim T. · véhicule 3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Programme -->
+  <section class="scene" id="s6">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">03</span><span class="bar"></span>Programme</div>
+      <div class="title" data-in="0.4">Un programme <em>toujours à jour.</em></div>
+      <div class="sub" data-in="0.7">Sessions, salles, intervenants et ordre de passage. Export PDF en un clic.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Programme</h3></div>
+        <div style="display:flex;gap:12px"><span class="btn ghost" id="btnPdf"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" data-i="file-down"></svg>Exporter (PDF)</span><span class="btn primary">+ Session</span></div></div>
+      <div class="abs" style="left:36px;top:118px;display:flex;gap:10px">
+        <span class="chip n" style="background:var(--n900);color:#fff;padding:9px 18px">Jour 1 · jeudi 12 mars</span><span class="chip n" style="padding:9px 18px">Jour 2 · vendredi 13 mars</span>
+      </div>
+      <div class="abs" id="grid" style="left:36px;right:36px;top:180px;bottom:30px"></div>
+    </div>
+    <div class="abs" id="pdf" style="left:1560px;top:120px;width:210px;height:270px;background:#fff;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);color:var(--ink);padding:22px;opacity:0">
+      <div style="height:8px;width:60%;background:var(--g500);border-radius:4px"></div>
+      <div class="serif" style="font-size:26px;font-weight:700;color:var(--n900);margin-top:14px;line-height:1">Programme officiel</div>
+      <div style="margin-top:14px;display:grid;gap:8px">
+        <div style="height:7px;background:var(--line);border-radius:4px"></div><div style="height:7px;background:var(--line);border-radius:4px;width:80%"></div><div style="height:7px;background:var(--line);border-radius:4px"></div><div style="height:7px;background:var(--line);border-radius:4px;width:70%"></div><div style="height:7px;background:var(--line);border-radius:4px;width:90%"></div><div style="height:7px;background:var(--line);border-radius:4px;width:60%"></div>
+      </div>
+      <div class="chip bad" style="position:absolute;bottom:18px;left:22px;font-size:13px">PDF</div>
+    </div>
+  </section>
+
+  <!-- 7. Tâches -->
+  <section class="scene" id="s7">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">04</span><span class="bar"></span>Gestion des tâches</div>
+      <div class="title" data-in="0.4">Chaque équipe sait <em>quoi faire, et quand.</em></div>
+      <div class="sub" data-in="0.7">Kanban, calendrier, vue par commission. Rappels automatiques avant chaque échéance.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Gestion des tâches</h3></div>
+        <div style="display:flex;gap:6px;background:var(--n50);padding:5px;border-radius:12px;font-size:15px;font-weight:600"><span style="padding:8px 14px;color:var(--muted)">Tableau</span><span style="padding:8px 14px;background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.1)">Kanban</span><span style="padding:8px 14px;color:var(--muted)">Calendrier</span><span style="padding:8px 14px;color:var(--muted)">Par commission</span></div></div>
+      <div class="abs" id="kanban" style="left:30px;right:30px;top:120px;bottom:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px"></div>
+    </div>
+    <div class="toast" id="t7" style="left:1180px;top:960px;opacity:0"><span class="dot"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" data-i="check"></svg></span>Tâche terminée · la commission est notifiée</div>
+  </section>
+
+  <!-- 8. Budget -->
+  <section class="scene" id="s8">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">05</span><span class="bar"></span>Budget et dépenses</div>
+      <div class="title" data-in="0.4">Un budget suivi <em>au franc près.</em></div>
+      <div class="sub" data-in="0.7">Prévu, engagé, payé. Justificatifs, fournisseurs et alertes de dépassement, en FCFA.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Budget et dépenses</h3></div>
+        <div style="display:flex;gap:12px"><span class="btn ghost"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" data-i="file-spreadsheet"></svg>Exporter (Excel)</span><span class="btn primary">+ Dépense</span></div></div>
+      <div class="abs" style="left:36px;right:36px;top:124px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+        <div class="card kpi" data-in="0.5" data-a="pop"><div class="l">Budget prévu</div><div class="v" style="font-size:31px"><span data-count="85000000" data-cin="0.7">0</span> <small>FCFA</small></div></div>
+        <div class="card kpi" data-in="0.65" data-a="pop"><div class="l">Engagé</div><div class="v" style="font-size:31px"><span data-count="52400000" data-cin="0.85">0</span> <small>FCFA</small></div></div>
+        <div class="card kpi" data-in="0.8" data-a="pop"><div class="l">Payé</div><div class="v" style="font-size:31px"><span data-count="31900000" data-cin="1.0">0</span> <small>FCFA</small></div></div>
+        <div class="card kpi" data-in="0.95" data-a="pop"><div class="l">Solde disponible</div><div class="v" style="font-size:31px;color:var(--ok)"><span data-count="32600000" data-cin="1.15">0</span> <small>FCFA</small></div></div>
+      </div>
+      <div class="abs" id="alert8" style="left:36px;right:36px;top:262px;height:58px;border-radius:14px;background:var(--badbg);border:1px solid #f3c7c2;color:var(--bad);display:flex;align-items:center;gap:12px;padding:0 22px;font-size:17px;opacity:0">
+        <svg class="ico" width="22" height="22" viewBox="0 0 24 24" data-i="triangle-alert"></svg><b>Dépassement :</b> Restauration (+1 200 000 FCFA)</div>
+      <div class="card abs" data-in="1.1" style="left:36px;right:36px;top:340px;bottom:30px;padding:26px 30px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div class="ctitle">Prévu et dépensé par catégorie</div>
+          <div class="legend"><span><i style="background:var(--s-blue)"></i>Prévu</span><span><i style="background:var(--s-gold)"></i>Dépensé (engagé + payé)</span></div></div>
+        <svg id="bchart" width="908" height="340" style="margin-top:14px;overflow:visible"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Médiathèque et documents -->
+  <section class="scene" id="s9">
+    <div class="cap">
+      <div class="eyebrow" data-in="0.2"><span class="num">06</span><span class="bar"></span>Médiathèque et documents</div>
+      <div class="title" data-in="0.4">Tout est rangé. <em>Rien ne se perd.</em></div>
+      <div class="sub" data-in="0.7">Photos, vidéos, affiches et documents officiels, dans un espace privé et sécurisé.</div>
+    </div>
+    <div class="panel" data-in="0.1" data-a="panel">
+      <div class="phead"><div><div class="crumb">Forum 2027</div><h3>Médiathèque</h3></div><span class="btn primary">+ Ajouter des fichiers</span></div>
+      <div class="abs" id="media" style="left:36px;right:36px;top:124px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px"></div>
+      <div class="card abs" data-in="2.0" data-a="rise" style="left:36px;right:36px;bottom:30px;height:212px;padding:20px 26px">
+        <div class="ctitle">Documents administratifs</div>
+        <div id="docs" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Rôles et sécurité -->
+  <section class="scene" id="s10">
+    <div class="abs" style="left:0;right:0;top:90px;text-align:center">
+      <div class="eyebrow" data-in="0.2" style="justify-content:center"><span class="bar"></span>Accès et sécurité<span class="bar"></span></div>
+      <div class="title" data-in="0.4" style="font-size:84px;margin-top:22px">Chacun voit <em>ce qui le concerne.</em></div>
+    </div>
+    <div class="abs" id="shield" style="left:860px;top:520px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(184,150,62,.22),rgba(184,150,62,.04));border:2px solid var(--g500);display:flex;align-items:center;justify-content:center;color:var(--g300)">
+      <svg class="ico" width="92" height="92" viewBox="0 0 24 24" stroke-width="1.5" data-i="shield-check"></svg>
+    </div>
+    <svg id="links" class="abs" width="1920" height="1080" style="left:0;top:0"></svg>
+    <div id="roles"></div>
+    <div class="abs" data-in="3.0" style="left:0;right:0;top:960px;text-align:center;font-size:25px;color:var(--n200)">Comptes individuels · accès par rôle · données privées · historique des modifications</div>
+  </section>
+
+  <!-- 11. Mobile et éditions -->
+  <section class="scene" id="s11">
+    <div class="abs" style="left:130px;top:210px;width:640px">
+      <div class="eyebrow" data-in="0.2"><span class="num">07</span><span class="bar"></span>Partout, à chaque édition</div>
+      <div class="title" data-in="0.4">Sur ordinateur, <em>comme sur mobile.</em></div>
+      <div class="sub" data-in="0.7">Notifications en temps réel pour toute l'équipe. Chaque édition est archivée et réutilisable l'année suivante.</div>
+    </div>
+    <div class="abs" id="phone" style="left:860px;top:120px;width:400px;height:820px;border-radius:58px;background:#0a1426;border:2px solid #2a3b57;box-shadow:0 50px 100px rgba(0,0,0,.5);padding:14px">
+      <div style="width:100%;height:100%;border-radius:46px;background:var(--surface);overflow:hidden;position:relative;color:var(--ink)">
+        <div style="height:128px;background:var(--n900);color:#fff;padding:58px 26px 0;display:flex;justify-content:space-between;align-items:center">
+          <div class="serif" style="font-size:30px;font-weight:600;letter-spacing:.1em">FILFOS</div>
+          <div style="position:relative"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" data-i="bell"></svg><span id="badge" style="position:absolute;top:-8px;right:-10px;background:var(--g500);color:var(--n950);font-size:12px;font-weight:700;border-radius:99px;min-width:21px;height:21px;display:flex;align-items:center;justify-content:center">0</span></div>
+        </div>
+        <div style="padding:22px 18px 0"><div style="font-size:23px;font-weight:700;color:var(--n900)">Notifications</div><div id="notifs" style="margin-top:14px"></div></div>
+      </div>
+    </div>
+    <div id="editions" class="abs" style="left:1340px;top:250px;width:460px"></div>
+  </section>
+
+  <!-- 12. Clôture -->
+  <section class="scene" id="s12">
+    <div class="abs" id="logo2" style="left:900px;top:250px;width:120px;height:120px;border-radius:28px;border:2.5px solid var(--g500);display:flex;align-items:center;justify-content:center;background:rgba(184,150,62,.08)">
+      <span class="serif" style="font-size:82px;font-weight:600;color:var(--g300);line-height:1;margin-top:-4px">F</span>
+    </div>
+    <div class="abs serif" data-in="0.4" style="left:0;right:0;top:400px;text-align:center;font-size:110px;font-weight:600;letter-spacing:.14em;padding-left:.14em">FILFOS</div>
+    <div class="abs serif" data-in="1.0" style="left:0;right:0;top:560px;text-align:center;font-size:66px;font-style:italic;font-weight:500;color:var(--g300)">Organisez l'exceptionnel.</div>
+    <div class="abs" data-in="1.6" data-a="growX" style="left:900px;top:670px;width:120px;height:2px;background:var(--g500)"></div>
+    <div class="abs" data-in="1.9" style="left:0;right:0;top:705px;text-align:center;font-size:27px;color:var(--n200);line-height:1.6">La plateforme de gestion pour les forums, sommets et événements institutionnels.</div>
+    <div class="abs" data-in="2.5" style="left:0;right:0;top:800px;display:flex;justify-content:center;gap:16px;font-size:19px;color:var(--n300)">
+      <span>Invités</span><span style="color:var(--g500)">·</span><span>Protocole</span><span style="color:var(--g500)">·</span><span>Programme</span><span style="color:var(--g500)">·</span><span>Tâches</span><span style="color:var(--g500)">·</span><span>Budget</span><span style="color:var(--g500)">·</span><span>Médias</span><span style="color:var(--g500)">·</span><span>Documents</span>
+    </div>
+  </section>
+</div>
+
+<script src="icons.js"></script>
+<script>
+// ---------- outils ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const fr = n => Math.round(n).toLocaleString("fr-FR").replace(/ | /g, " ");
+const icon = (n, s = 18, extra = "") => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" ${extra}>${ICONS[n] || ""}</svg>`;
+$$("svg[data-i]").forEach(s => s.innerHTML = ICONS[s.dataset.i] || "");
+
+// ---------- chronologie ----------
+const SCENES = [
+  ["s1", 0, 4.6], ["s2", 4.4, 9.5], ["s3", 9.2, 15.2], ["s4", 15.0, 22.6], ["s5", 22.4, 29.6],
+  ["s6", 29.4, 36.6], ["s7", 36.4, 44.2], ["s8", 44.0, 51.2], ["s9", 51.0, 56.8], ["s10", 56.6, 62.6],
+  ["s11", 62.4, 68.2], ["s12", 68.0, 75.0],
+];
+const DURATION = 75;
+
+// ---------- construction des contenus ----------
+// 4. barres par commission
+const COMM = [["Logistique", 14, 6, 3], ["Protocole", 11, 4, 2], ["Communication", 9, 7, 5], ["Programme", 12, 3, 1], ["Finance", 6, 3, 2], ["Accueil", 8, 5, 4]];
+const maxTot = Math.max(...COMM.map(c => c[1] + c[2] + c[3]));
+$("#cbars").innerHTML = COMM.map(([n, a, b, c], i) => `
+  <div style="display:flex;align-items:center;gap:14px;height:56px">
+    <div style="width:130px;font-size:15px;color:var(--ink);text-align:right">${n}</div>
+    <div style="flex:1;display:flex;gap:2px;height:26px" class="cb" data-i="${i}">
+      ${[[a, "--s-green", 0], [b, "--s-blue", 0], [c, "--s-gold", 1]].map(([v, col, last]) => `<div class="seg" style="width:${v / maxTot * 100}%;background:var(${col});${last ? "border-radius:0 5px 5px 0" : ""}"></div>`).join("")}
+    </div>
+    <div style="width:44px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">${Math.round(a / (a + b + c) * 100)} %</div>
+  </div>`).join("");
+$("#deadlines").innerHTML = [
+  ["Valider la liste des délégations", "Protocole", "Demain", "warn"],
+  ["Confirmer le traiteur du gala", "Logistique", "Jeudi", "n"],
+  ["Envoyer le dossier de presse", "Communication", "Vendredi", "n"],
+  ["Régler l'acompte de la salle", "Finance", "Lundi", "n"],
+].map(([t, c, d, tone], i) => `
+  <div class="dl" data-in="${1.8 + i * .2}" data-a="left" style="padding:15px 0;border-bottom:1px solid var(--line)">
+    <div style="font-size:16px;font-weight:600;color:var(--n900)">${t}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px;color:var(--muted)">${c}</span><span class="chip ${tone}" style="font-size:13px;padding:4px 11px">${icon("clock", 14)} ${d}</span></div>
+  </div>`).join("");
+
+// 5. invités
+const GUESTS = [
+  ["Mme Aïcha Koné", "Ministre de la Solidarité", "Ministre", "Invité", "confirme"],
+  ["S.E. Marie-Claire Dupont", "Ambassade de Belgique", "Ambassadeur", "Invité", "confirme"],
+  ["Dr Fatou Ndiaye", "Banque africaine de développement", "Organisation int.", "Relancé", "attente"],
+  ["Mme Grace Mensah", "Directrice générale, Ecobank", "Dirigeant", "Invité", "confirme"],
+  ["M. Koffi Agbodjan", "Radio Nationale", "Journaliste", "Invité", "attente"],
+  ["Mme Nadia Benali", "Fondatrice, AgriTech Sahel", "Entrepreneur", "Invité", "attente"],
+  ["Mme Ruth Ouédraogo", "ONU Femmes", "Partenaire", "Invité", "confirme"],
+];
+$("#guests").innerHTML = GUESTS.map(([n, o, c, inv, st], i) => `
+  <tr class="grow" data-in="${0.7 + i * .14}" data-a="left">
+    <td><div style="display:flex;align-items:center;gap:14px"><span class="avatar" style="width:40px;height:40px;background:${["#d9b969", "#c9d3e3", "#e7d3a3", "#a9b7cd"][i % 4]}">${n.replace(/^(Mme|M\.|Dr|S\.E\.) /, "").split(" ").map(w => w[0]).join("").slice(0, 2)}</span><div><div class="nm">${n}</div><div class="sm">${o}</div></div></div></td>
+    <td><span class="chip n" style="font-size:14px">${c}</span></td>
+    <td style="color:var(--muted);font-size:16px">${inv}</td>
+    <td>${st === "confirme" ? `<span class="chip ok">Confirmé</span>` : `<span class="chip warn st${i}">En attente</span>`}</td>
+  </tr>`).join("");
+// la ligne 2 passe à « Confirmé »
+const flipCell = $("#guests tr:nth-child(3) td:last-child");
+flipCell.innerHTML = `<span style="position:relative;display:inline-block;width:150px;height:34px"><span class="chip warn abs" id="fA" style="left:0;top:0">En attente</span><span class="chip ok abs" id="fB" style="left:0;top:0;opacity:0">${icon("check", 15)} Confirmé</span></span>`;
+
+// 6. grille du programme
+(() => {
+  const rooms = ["Grande salle", "Salle Baobab", "Salle Kapok"];
+  const top = 50, hh = 118, left = 90, cw = (968 - left) / 3;
+  let h = `<div class="abs" style="left:${left}px;right:0;top:0;height:40px;display:grid;grid-template-columns:repeat(3,1fr)">${rooms.map(r => `<div style="font-size:15px;font-weight:600;color:var(--n800);padding-left:12px">${r}</div>`).join("")}</div>`;
+  ["09:00", "10:00", "11:00", "12:00", "13:00"].forEach((t, i) => {
+    h += `<div class="abs" style="left:0;top:${top + i * hh - 9}px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">${t}</div><div class="abs" style="left:${left - 14}px;right:0;top:${top + i * hh}px;height:1px;background:var(--line)"></div>`;
+  });
+  const S = [
+    [0, 0, 1.0, "Cérémonie d'ouverture", "Discours officiels", ["AK", "GM"], "n"],
+    [0, 1.25, 1.25, "Panel · Femmes et gouvernance", "4 intervenantes", ["FN", "RO", "MD", "NB"], "g"],
+    [1, 1.25, 1.0, "Atelier · Financer son entreprise", "Salle Baobab", ["GM", "KA"], "b"],
+    [2, 1.25, 1.5, "Masterclass · Leadership et prise de parole", "Places limitées", ["NB"], "n"],
+    [1, 2.5, 1.0, "Table ronde · Numérique et inclusion", "3 intervenantes", ["RO", "FN", "AK"], "g"],
+    [0, 2.75, 0.9, "Déjeuner officiel", "Espace réception", [], "w"],
+  ];
+  const tones = { n: ["#e8edf5", "#1c3a63", "#2c4c78"], g: ["#f6efdd", "#9c7d30", "#b8963e"], b: ["#e7f3ec", "#1f7a4d", "#2f9e6e"], w: ["#ffffff", "#667085", "#c9d3e3"] };
+  S.forEach(([r, st, du, ti, su, sp, tone], i) => {
+    const [bg, fg, bd] = tones[tone];
+    h += `<div class="abs sess" data-in="${0.8 + i * .22}" data-a="drop" style="left:${left + r * cw + 6}px;top:${top + st * hh + 5}px;width:${cw - 12}px;height:${du * hh - 10}px;background:${bg};border-left:4px solid ${bd};border-radius:10px;padding:12px 14px;overflow:hidden">
+      <div style="font-size:13px;color:${fg};font-weight:600;font-variant-numeric:tabular-nums">${hm(9 + st)} – ${hm(9 + st + du)}</div>
+      <div style="font-size:16px;font-weight:700;color:var(--n900);margin-top:4px;line-height:1.25">${ti}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:8px">${sp.map(s => `<span class="avatar" style="width:26px;height:26px;font-size:10px;margin-right:-12px">${s}</span>`).join("")}<span style="font-size:13px;color:var(--muted);margin-left:${sp.length ? 16 : 0}px">${su}</span></div></div>`;
+  });
+  $("#grid").innerHTML = h;
+  function hm(x) { const H = Math.floor(x), M = Math.round((x - H) * 60); return `${String(H).padStart(2, "0")}:${String(M).padStart(2, "0")}`; }
+})();
+
+// 7. kanban
+const COLS = [
+  ["À faire", "#c28a2c", [["Imprimer les badges participants", "Accueil", "MS", "10 mars"], ["Brief des hôtesses d'accueil", "Accueil", "AD", "11 mars"], ["Préparer les chevalets nominatifs", "Protocole", "KB", "11 mars"]]],
+  ["En cours", "#3a6fb5", [["Réserver les navettes aéroport", "Logistique", "IT", "Demain"], ["Finaliser le plan de table du gala", "Protocole", "FS", "9 mars"], ["Montage vidéo d'ouverture", "Communication", "YA", "8 mars"]]],
+  ["Terminé", "#2f9e6e", [["Contrat du traiteur signé", "Logistique", "IT", "Fait"], ["Envoi des invitations", "Protocole", "FS", "Fait"]]],
+];
+$("#kanban").innerHTML = COLS.map(([n, col, cards], ci) => `
+  <div style="background:var(--n50);border-radius:16px;padding:16px;position:relative" class="kcol" data-ci="${ci}">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--n900);font-size:17px;padding:4px 4px 14px"><i style="width:10px;height:10px;border-radius:50%;background:${col}"></i>${n}<span class="chip n kcount" style="font-size:13px;padding:2px 10px;margin-left:auto">${cards.length}</span></div>
+    <div class="kcards">${cards.map((c, i) => kcard(c, ci, i)).join("")}</div>
+  </div>`).join("");
+function kcard([t, com, av, due], ci, i) {
+  const done = due === "Fait";
+  return `<div class="card kc" data-in="${0.7 + ci * .18 + i * .12}" data-a="rise" data-k="${ci}-${i}" style="padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)">
+    <div style="font-size:16px;font-weight:600;color:var(--n900);line-height:1.3">${t}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+      <span class="chip n" style="font-size:12px;padding:4px 10px">${com}</span>
+      <span style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:${done ? "var(--ok)" : due === "Demain" ? "var(--warn)" : "var(--muted)"};font-weight:600" class="due">${done ? icon("check", 14) : icon("clock", 14)} ${due}</span><span class="avatar" style="width:30px;height:30px;font-size:11px">${av}</span></span>
+    </div></div>`;
+}
+// carte déplacée (copie flottante)
+const moving = $('[data-k="1-0"]');
+const ghost = moving.cloneNode(true); ghost.removeAttribute("data-in"); ghost.id = "ghost";
+ghost.style.cssText += ";position:absolute;margin:0;z-index:40;opacity:0";
+$("#s7 .panel").appendChild(ghost);
+const slot = document.createElement("div"); slot.id = "slot"; slot.style.cssText = "height:0;border:2px dashed transparent;border-radius:14px;margin-bottom:0;transition:none";
+$('.kcol[data-ci="2"] .kcards').prepend(slot);
+const cur7 = document.createElement("div"); cur7.className = "cursor"; cur7.innerHTML = `<svg width="38" height="38" viewBox="0 0 24 24">${ICONS["mouse-pointer-2"]}</svg>`; $("#s7").appendChild(cur7);
+
+// 8. graphique budget
+(() => {
+  const cats = [["Logistique", 24, 19.5], ["Restauration", 14, 15.2], ["Hébergement", 18, 9.8], ["Communication", 12, 7.6], ["Sécurité", 8, 4.1], ["Divers", 9, 3.2]];
+  const W = 908, H = 300, base = H - 34, max = 25, gw = (W - 60) / cats.length, bw = 34;
+  let s = "";
+  [0, 5, 10, 15, 20, 25].forEach(v => { const y = base - v / max * (base - 10); s += `<line x1="60" x2="${W}" y1="${y}" y2="${y}" stroke="#eef0f3"/><text x="50" y="${y + 5}" text-anchor="end" font-size="13" fill="#667085">${v ? v + " M" : "0"}</text>`; });
+  cats.forEach(([n, p, d], i) => {
+    const x = 60 + i * gw + gw / 2;
+    const hp = p / max * (base - 10), hd = d / max * (base - 10);
+    s += `<rect class="bb" data-h="${hp}" data-i="${i * 2}" x="${x - bw - 1}" width="${bw}" y="${base}" height="0" rx="4" fill="#3a6fb5"/>`;
+    s += `<rect class="bb" data-h="${hd}" data-i="${i * 2 + 1}" x="${x + 1}" width="${bw}" y="${base}" height="0" rx="4" fill="#c28a2c"/>`;
+    s += `<text x="${x}" y="${base + 26}" text-anchor="middle" font-size="14" fill="#101828">${n}</text>`;
+    if (n === "Restauration") s += `<g id="over" opacity="0"><circle cx="${x + bw / 2 + 1}" cy="${base - hd - 22}" r="13" fill="#fbeae8" stroke="#b42318"/><text x="${x + bw / 2 + 1}" y="${base - hd - 17}" text-anchor="middle" font-size="15" font-weight="700" fill="#b42318">!</text></g>`;
+  });
+  s += `<line x1="60" x2="${W}" y1="${base}" y2="${base}" stroke="#c9d3e3"/>`;
+  $("#bchart").innerHTML = s;
+})();
+
+// 9. médiathèque
+const MEDIA = [
+  ["Affiche officielle", "Image · affiche", "linear-gradient(135deg,#0b1f3a,#2c4c78 60%,#b8963e)", "images", ""],
+  ["Cérémonie 2026", "Vidéo · 2 min 40", "linear-gradient(135deg,#1c3a63,#7f93b2)", "video", ""],
+  ["Portraits intervenantes", "Dossier · 24 photos", "linear-gradient(135deg,#9c7d30,#f6efdd)", "folder", ""],
+  ["Logos partenaires", "Dossier · 12 fichiers", "linear-gradient(135deg,#e8edf5,#a9b7cd)", "folder", ""],
+  ["Interview presse", "Vidéo · 4 min 12", "linear-gradient(135deg,#132b4d,#9c7d30)", "video", ""],
+  ["Badges participants", "Image", "linear-gradient(135deg,#f6efdd,#d9b969)", "badge", ""],
+  ["Visuels réseaux sociaux", "Dossier · 18 fichiers", "linear-gradient(135deg,#2c4c78,#a9b7cd)", "folder", ""],
+  ["Bannière de scène", "Image · 6 × 3 m", "linear-gradient(135deg,#07152a,#1c3a63 55%,#d9b969)", "banner", ""],
+];
+$("#media").innerHTML = MEDIA.map(([n, s, g, k, b], i) => `
+  <div class="card mtile" data-in="${0.6 + i * .12}" data-a="pop" style="overflow:hidden">
+    <div style="height:118px;background:${g};position:relative;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85)">
+      ${k === "video" ? `<span style="width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0b1f3a"/></svg></span>` : k === "folder" ? icon("folder-open", 44, 'stroke-width="1.4"') : k === "badge" ? `<span style="width:64px;height:84px;background:#fff;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:6px"><span style="width:26px;height:26px;border-radius:50%;background:#c9d3e3"></span><span style="width:40px;height:5px;background:#0b1f3a;border-radius:3px"></span><span style="width:30px;height:4px;background:#b8963e;border-radius:3px"></span></span>` : k === "banner" ? `<span class="serif" style="font-size:24px;font-weight:600;color:#fff;letter-spacing:.2em">FORUM 2027</span>` : `<span class="serif" style="font-size:30px;font-weight:700;color:#fff;letter-spacing:.06em;line-height:1;text-align:center">FORUM<br><span style="font-size:18px;color:#d9b969">2027</span></span>`}
+      ${b ? `<span class="chip g abs" style="left:12px;top:12px;font-size:12px">${b}</span>` : ""}
+    </div>
+    <div style="padding:12px 16px"><div style="font-size:15px;font-weight:600;color:var(--n900)">${n}</div><div style="font-size:13px;color:var(--muted);margin-top:3px">${s}</div></div>
+  </div>`).join("");
+$("#docs").innerHTML = [
+  ["Convention de partenariat — ONU Femmes.pdf", "Convention", "Direction uniquement", "lock"],
+  ["Lettres d'invitation officielles.docx", "Courrier", "Équipe", ""],
+  ["Autorisation préfectorale.pdf", "Autorisation", "Archivé", ""],
+].map(([n, t, v, l], i) => `
+  <div data-in="${2.3 + i * .15}" data-a="left" style="display:flex;align-items:center;gap:14px;height:46px;border-bottom:${i < 2 ? "1px solid var(--line)" : "0"}">
+    <span style="color:var(--n600)">${icon("file-text", 20)}</span><span style="flex:1;font-size:16px;font-weight:500;color:var(--n900)">${n}</span>
+    <span class="chip n" style="font-size:12px">${t}</span><span class="chip ${l ? "g" : i === 2 ? "n" : "ok"}" style="font-size:12px">${l ? icon("lock", 13) : ""}${v}</span>
+  </div>`).join("");
+
+// 10. rôles
+const ROLES = [["Administrateur général", "settings"], ["Direction", "landmark"], ["Responsable de commission", "users"], ["Membre d'équipe", "user-check"], ["Protocole", "map-pin"], ["Finance", "wallet"], ["Communication", "message-circle"]];
+const CX = 960, CY = 620, RX = 560, RY = 255;
+$("#roles").innerHTML = ROLES.map(([n, ic], i) => {
+  const a = -Math.PI / 2 + (i + .5) / ROLES.length * Math.PI * 2;
+  return `<div class="abs role" data-a="${a}" style="left:0;top:0"><div style="transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;background:rgba(19,43,77,.92);border:1px solid rgba(201,211,227,.18);border-radius:999px;padding:13px 24px 13px 14px;font-size:21px;font-weight:500;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.25)"><span style="width:38px;height:38px;border-radius:50%;background:rgba(184,150,62,.18);color:var(--g300);display:flex;align-items:center;justify-content:center">${icon(ic, 20)}</span>${n}</div></div>`;
+}).join("");
+
+// 11. notifications et éditions
+const NOTIFS = [
+  ["list-checks", "Nouvelle tâche assignée", "« Réserver les navettes aéroport »", "il y a 2 min"],
+  ["clock", "Rappel d'échéance", "« Plan de table du gala » est dû demain", "8:05"],
+  ["users", "Invité confirmé", "Dr Fatou Ndiaye a confirmé sa présence", "Hier"],
+  ["bell", "Annonce de la direction", "Réunion générale jeudi à 10:00", "Hier"],
+];
+$("#notifs").innerHTML = NOTIFS.map(([ic, t, d, w], i) => `
+  <div class="nt" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;gap:12px">
+    <span style="flex:none;width:38px;height:38px;border-radius:12px;background:${i === 3 ? "var(--g100)" : "var(--n100)"};color:${i === 3 ? "var(--g600)" : "var(--n700)"};display:flex;align-items:center;justify-content:center">${icon(ic, 19)}</span>
+    <div style="min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:700;color:var(--n900)">${t}</span><span style="font-size:12px;color:var(--muted);white-space:nowrap">${w}</span></div><div style="font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.35">${d}</div></div>
+  </div>`).join("");
+$("#editions").innerHTML = [["Forum 2025", "6e édition · archivée", "n"], ["Forum 2026", "7e édition · archivée", "n"], ["Forum 2027", "8e édition · en cours", "g"]].map(([n, s, t], i) => `
+  <div class="ed" data-in="${1.6 + i * .3}" data-a="right" style="background:${t === "g" ? "#fff" : "rgba(19,43,77,.9)"};color:${t === "g" ? "var(--ink)" : "#fff"};border:1px solid ${t === "g" ? "transparent" : "rgba(201,211,227,.16)"};border-radius:20px;padding:24px 26px;margin-bottom:18px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 40px rgba(0,0,0,.25)">
+    <span style="width:52px;height:52px;border-radius:14px;background:${t === "g" ? "var(--g100)" : "rgba(184,150,62,.15)"};color:${t === "g" ? "var(--g600)" : "var(--g300)"};display:flex;align-items:center;justify-content:center">${icon(t === "g" ? "calendar-days" : "archive", 24)}</span>
+    <div style="flex:1"><div class="serif" style="font-size:32px;font-weight:600;line-height:1">${n}</div><div style="font-size:16px;margin-top:6px;color:${t === "g" ? "var(--muted)" : "var(--n300)"}">${s}</div></div>
+    ${t === "g" ? `<span class="chip ok">Active</span>` : `<span style="color:var(--n300)">${icon("file-spreadsheet", 22)}</span>`}
+  </div>`).join("");
+
+// 2. fragments du désordre
+const CHAOS = [
+  ["sheet", "Liste_invites_V7_FINAL(2).xlsx", -560, -300, -6],
+  ["message-circle", "Groupe Orga Forum · 312 messages non lus", 420, -330, 4],
+  ["file-text", "Programme_modifié_vraiment_final.docx", -620, 40, 3],
+  ["mail", "RE: RE: TR: Budget traiteur ???", 520, -60, -4],
+  ["users", "Qui s'occupe des navettes ?", -400, 300, -3],
+  ["wallet", "Facture introuvable", 360, 280, 5],
+  ["calendar-days", "Réunion déplacée… encore", 40, -420, -2],
+  ["images", "Photos_2026 (où sont-elles ?)", 60, 400, 3],
+];
+$("#chaos").innerHTML = CHAOS.map(([ic, t], i) => `<div class="abs frag" style="left:0;top:0"><div style="transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:14px 20px;font-size:21px;font-weight:500;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.35)"><span style="color:var(--n600)">${icon(ic, 22)}</span>${t}</div></div>`).join("");
+
+// 3. mot-symbole
+$("#wordmark").innerHTML = "FILFOS".split("").map(c => `<span style="display:inline-block">${c}</span>`).join("");
+// mots pour l'animation « words »
+$$('[data-a="words"]').forEach(el => { el.innerHTML = el.textContent.split(" ").map(w => `<span class="w" style="display:inline-block">${w}</span>`).join(" "); });
+
+// ---------- animations génériques ----------
+function applyIn(el, lt) {
+  const t0 = parseFloat(el.dataset.in), a = el.dataset.a || "rise";
+  if (a === "words") {
+    $$(".w", el).forEach((w, i) => { const p = eOut(prog(lt, t0 + i * .12, .7)); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 40}px)`; w.style.filter = `blur(${(1 - p) * 8}px)`; });
+    return;
+  }
+  const d = a === "panel" ? 1.0 : .7;
+  const raw = prog(lt, t0, d), p = eOut(raw);
+  let tr = "";
+  if (a === "rise") tr = `translateY(${(1 - p) * 34}px)`;
+  else if (a === "left") tr = `translateX(${(1 - p) * -40}px)`;
+  else if (a === "right") tr = `translateX(${(1 - p) * 60}px)`;
+  else if (a === "pop") tr = `scale(${lerp(.86, 1, eBack(raw))})`;
+  else if (a === "drop") tr = `translateY(${(1 - p) * -24}px) scale(${lerp(.94, 1, p)})`;
+  else if (a === "panel") tr = `translateY(${(1 - p) * 90}px) scale(${lerp(.94, 1, p)})`;
+  else if (a === "growX") { el.style.transformOrigin = "center"; tr = `scaleX(${eInOut(raw)})`; }
+  el.style.opacity = a === "growX" ? (raw > 0 ? 1 : 0) : clamp(raw * 1.6);
+  el.style.transform = tr;
+  if (a === "rise" || a === "panel") el.style.filter = p < 1 ? `blur(${(1 - p) * 6}px)` : "none";
+}
+function counters(scene, lt) {
+  $$("[data-count]", scene).forEach(el => { const p = eOut(prog(lt, parseFloat(el.dataset.cin), 1.4)); el.textContent = fr(parseFloat(el.dataset.count) * p); });
+}
+
+// ---------- scènes spécifiques ----------
+const SPECIAL = {
+  s1(lt) {},
+  s2(lt) {
+    $$(".frag").forEach((f, i) => {
+      const [, , x, y, r] = CHAOS[i];
+      const pin = eBack(prog(lt, .15 + i * .2, .6));
+      const drift = Math.sin(lt * 1.3 + i) * 8;
+      const pc = eInOut(prog(lt, 3.6 + i * .04, 1.1)); // aspiration vers le centre
+      const X = 960 + x * (1 - pc) + drift * (1 - pc), Y = 540 + y * (1 - pc) + Math.cos(lt + i) * 6 * (1 - pc);
+      f.style.transform = `translate(${X}px,${Y}px) rotate(${r * (1 - pc) + Math.sin(lt + i) * 1.5}deg) scale(${clamp(pin, 0, 1.2) * lerp(1, .2, pc)})`;
+      f.style.opacity = clamp(pin * 1.5) * (1 - prog(lt, 4.1, .6));
+    });
+    const q = $("#s2q"), pq = eOut(prog(lt, 2.4, .8)), qo = 1 - prog(lt, 3.5, .5);
+    q.style.opacity = pq * qo; q.style.transform = `translateY(${(1 - pq) * 30}px) scale(${lerp(1, .9, prog(lt, 3.5, .5))})`; q.style.filter = `blur(${(1 - pq) * 6 + (1 - qo) * 8}px)`;
+    // fond assombri derrière la question
+    $$(".frag").forEach(f => f.firstElementChild.style.filter = `blur(${prog(lt, 2.3, .6) * 3 * (1 - prog(lt, 3.6, .4))}px) brightness(${1 - prog(lt, 2.3, .6) * .45})`);
+  },
+  s3(lt) {
+    const p = eBack(prog(lt, .2, .9));
+    const logo = $("#logo"); logo.style.opacity = clamp(prog(lt, .2, .4)); logo.style.transform = `scale(${lerp(.4, 1, p)}) rotate(${(1 - eOut(prog(lt, .2, 1))) * -14}deg)`;
+    logo.style.boxShadow = `0 0 ${60 + Math.sin(lt * 2) * 15}px rgba(184,150,62,${.25 * clamp(prog(lt, .6, 1))})`;
+    const rp = prog(lt, .4, 1.6); const ring = $("#ring"); ring.style.transform = `scale(${lerp(.5, 1.6, eOut(rp))})`; ring.style.opacity = (1 - rp) * .9;
+    $$("#wordmark span").forEach((s, i) => { const q = eOut(prog(lt, 1.0 + i * .09, .7)); s.style.opacity = q; s.style.transform = `translateY(${(1 - q) * 50}px)`; s.style.filter = `blur(${(1 - q) * 10}px)`; });
+  },
+  s4(lt) {
+    $$(".cb").forEach(b => { const i = +b.dataset.i; const p = eOut(prog(lt, 1.6 + i * .12, 1)); b.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0 round 5px)`; });
+  },
+  s5(lt) {
+    const p = eOut(prog(lt, 3.3, .5));
+    $("#fA").style.opacity = 1 - p; $("#fA").style.transform = `translateY(${-p * 14}px)`;
+    $("#fB").style.opacity = p; $("#fB").style.transform = `translateY(${(1 - p) * 14}px) scale(${lerp(.9, 1, eBack(prog(lt, 3.3, .5)))})`;
+    const row = $("#guests tr:nth-child(3)"); row.style.background = `rgba(47,158,110,${.12 * Math.sin(Math.PI * prog(lt, 3.3, 1.4))})`;
+    const d = $("#deleg"), q = eOut(prog(lt, 4.2, .9));
+    d.style.opacity = clamp(prog(lt, 4.2, .5)); d.style.transform = `translateY(${(1 - q) * 60}px) scale(${lerp(.92, 1, q)})`;
+  },
+  s6(lt) {
+    const b = $("#btnPdf"), press = Math.sin(Math.PI * prog(lt, 4.0, .35));
+    b.style.transform = `scale(${1 - press * .06})`; b.style.background = press > 0 ? "#f3f6fa" : "#fff";
+    const pdf = $("#pdf"), q = eOut(prog(lt, 4.25, 1.0));
+    pdf.style.opacity = clamp(prog(lt, 4.25, .3)); pdf.style.transform = `translate(${(1 - q) * -40}px,${(1 - q) * 120}px) rotate(${q * 6}deg) scale(${lerp(.4, 1, q)})`;
+  },
+  s7(lt) {
+    const panel = $("#s7 .panel");
+    const src = $('[data-k="1-0"]');
+    const t0 = 3.0, t1 = 3.5, t2 = 4.6;
+    const pr = panel.getBoundingClientRect(), sc = pr.width / 1040;
+    const sr = src.getBoundingClientRect();
+    const slotEl = $("#slot");
+    // l'emplacement s'ouvre dans « Terminé »
+    const os = eInOut(prog(lt, t1 + .2, .5)); const cs = 1 - eInOut(prog(lt, t2, .3));
+    slotEl.style.height = `${(src.offsetHeight) * os}px`; slotEl.style.marginBottom = `${12 * os}px`;
+    slotEl.style.borderColor = `rgba(47,158,110,${.5 * os * cs})`; slotEl.style.background = `rgba(47,158,110,${.06 * os * cs})`;
+    const dr = slotEl.getBoundingClientRect();
+    const sx = (sr.left - pr.left) / sc, sy = (sr.top - pr.top) / sc, dx = (dr.left - pr.left) / sc, dy = (dr.top - pr.top) / sc;
+    const pm = eInOut(prog(lt, t1, t2 - t1 - .1));
+    const lift = Math.sin(Math.PI * prog(lt, t1 - .1, t2 - t1 + .2));
+    ghost.style.width = src.offsetWidth + "px";
+    ghost.style.left = lerp(sx, dx, pm) + "px"; ghost.style.top = (lerp(sy, dy, pm) - lift * 14) + "px";
+    ghost.style.transform = `rotate(${lift * 3}deg) scale(${1 + lift * .04})`;
+    ghost.style.boxShadow = `0 ${4 + lift * 30}px ${8 + lift * 40}px rgba(16,24,40,${.06 + lift * .18})`;
+    const vis = lt >= t1 - .1;
+    ghost.style.opacity = vis ? (parseFloat(src.style.opacity) || 1) : 0;
+    src.style.visibility = vis ? "hidden" : "visible";
+    if (lt >= t1 - .1) { src.style.height = src.style.height; }
+    // la carte source laisse sa place se refermer
+    const collapse = eInOut(prog(lt, t1 + .3, .5));
+    if (!src.dataset.h0) src.dataset.h0 = src.offsetHeight;
+    src.style.height = `${src.dataset.h0 * (1 - collapse)}px`; src.style.marginBottom = `${12 * (1 - collapse)}px`;
+    src.style.padding = `${16 * (1 - collapse)}px 16px ${14 * (1 - collapse)}px`; src.style.overflow = "hidden"; src.style.borderWidth = collapse > .98 ? "0" : "";
+    // état terminé
+    const done = lt >= t2;
+    ghost.querySelector(".due").innerHTML = done ? `${icon("check", 14)} Fait` : `${icon("clock", 14)} Demain`;
+    ghost.querySelector(".due").style.color = done ? "var(--ok)" : "var(--warn)";
+    $$(".kcount")[1].textContent = lt >= t2 ? 2 : 3; $$(".kcount")[2].textContent = lt >= t2 ? 3 : 2;
+    // curseur
+    const c = cur7, cin = eOut(prog(lt, 2.2, .8));
+    const cardX = lerp(sx, dx, pm) * sc + pr.left + 180 * sc, cardY = (lerp(sy, dy, pm) - lift * 14) * sc + pr.top + 30 * sc;
+    const startX = 1500, startY = 1000;
+    const hold = lt >= t1 - .1 && lt < t2 + .1;
+    let cx, cy;
+    if (lt < t1 - .1) { cx = lerp(startX, sr.left + 180 * sc, eInOut(prog(lt, 2.2, 1.1))); cy = lerp(startY, sr.top + 30 * sc, eInOut(prog(lt, 2.2, 1.1))); }
+    else if (hold) { cx = cardX; cy = cardY; }
+    else { const q = eInOut(prog(lt, t2 + .1, .8)); cx = lerp(cardX, cardX + 120, q); cy = lerp(cardY, cardY + 160, q); }
+    c.style.opacity = cin * (1 - prog(lt, t2 + .5, .5)); c.style.transform = `translate(${cx}px,${cy}px) scale(${hold ? .88 : 1})`;
+    c.style.left = "0"; c.style.top = "0";
+    const tt = $("#t7"), tq = eOut(prog(lt, t2 + .2, .6));
+    tt.style.opacity = clamp(prog(lt, t2 + .2, .4)); tt.style.transform = `translateY(${(1 - tq) * 40}px)`;
+  },
+  s8(lt) {
+    $$("#bchart .bb").forEach(r => { const i = +r.dataset.i, h = +r.dataset.h; const p = eOut(prog(lt, 1.5 + i * .07, .9)); r.setAttribute("height", h * p); r.setAttribute("y", 266 - h * p); });
+    const a = $("#alert8"), q = eOut(prog(lt, 3.4, .6));
+    a.style.opacity = q; a.style.transform = `translateY(${(1 - q) * -12}px)`;
+    const o = $("#over"); if (o) { const s = eBack(prog(lt, 3.3, .5)); o.setAttribute("opacity", clamp(prog(lt, 3.3, .3))); }
+  },
+  s9(lt) {},
+  s10(lt) {
+    const sh = $("#shield"), p = eBack(prog(lt, .6, .9));
+    sh.style.opacity = clamp(prog(lt, .6, .4)); sh.style.transform = `scale(${lerp(.3, 1, p)})`;
+    sh.style.boxShadow = `0 0 ${50 + Math.sin(lt * 2.4) * 20}px rgba(184,150,62,.25)`;
+    let lines = "";
+    $$(".role").forEach((r, i) => {
+      const a0 = parseFloat(r.dataset.a) + lt * .03;
+      const q = eOut(prog(lt, 1.2 + i * .17, .9));
+      const R = lerp(.35, 1, q);
+      const x = CX + Math.cos(a0) * RX * R, y = CY + Math.sin(a0) * RY * R;
+      r.style.transform = `translate(${x}px,${y}px)`; r.style.opacity = clamp(prog(lt, 1.2 + i * .17, .5));
+      lines += `<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}" stroke="rgba(217,185,105,${.28 * q})" stroke-width="1.5" stroke-dasharray="4 8" stroke-dashoffset="${-lt * 30}"/>`;
+    });
+    $("#links").innerHTML = lines;
+  },
+  s11(lt) {
+    const ph = $("#phone"), p = eOut(prog(lt, .3, 1.1));
+    ph.style.opacity = clamp(prog(lt, .3, .5)); ph.style.transform = `translateY(${(1 - p) * 140}px) rotate(${(1 - p) * 5}deg)`;
+    let n = 0;
+    $$(".nt").forEach((el, i) => {
+      const k = 3 - i; // la dernière arrive la première (pile)
+      const t0 = 1.2 + k * .55, q = eBack(prog(lt, t0, .6));
+      if (lt >= t0 + .1) n++;
+      el.style.opacity = clamp(prog(lt, t0, .3)); el.style.transform = `translateX(${(1 - clamp(q, 0, 1.1)) * 340}px)`;
+    });
+    $("#badge").textContent = n; $("#badge").style.transform = `scale(${1 + Math.max(0, Math.sin(Math.PI * ((lt - 1.2) % .55) / .3)) * .25 * (lt > 1.2 && lt < 3.6)})`;
+  },
+  s12(lt) {
+    const l = $("#logo2"), p = eBack(prog(lt, 0, .9));
+    l.style.opacity = clamp(prog(lt, 0, .4)); l.style.transform = `scale(${lerp(.5, 1, p)})`; l.style.boxShadow = `0 0 60px rgba(184,150,62,${.25 * clamp(prog(lt, .5, 1))})`;
+  },
+};
+
+// ---------- rendu d'une image ----------
+function render(t) {
+  // fond vivant
+  $("#glow1").style.transform = `translate(${300 + Math.sin(t * .21) * 260}px,${-200 + Math.cos(t * .17) * 160}px)`;
+  $("#glow2").style.transform = `translate(${900 + Math.cos(t * .15) * 300}px,${200 + Math.sin(t * .19) * 200}px)`;
+  $("#dots").style.transform = `translate(${(t * 6) % 44}px,${(t * 3) % 44}px)`;
+  for (const [id, a, b] of SCENES) {
+    const el = document.getElementById(id);
+    if (t < a - .01 || t > b + .01) { el.style.opacity = 0; el.style.visibility = "hidden"; continue; }
+    el.style.visibility = "visible";
+    const lt = t - a;
+    const fin = id === "s1" ? 1 : eOut(prog(t, a, .5));
+    const fout = id === "s12" ? 1 - prog(t, b - .9, .9) : 1 - eInOut(prog(t, b - .45, .45));
+    el.style.opacity = Math.min(fin, fout);
+    el.style.transform = `scale(${lerp(1.02, 1, fin) * lerp(1, .985, 1 - fout)}) translateY(${(1 - fout) * -18}px)`;
+    el.style.filter = fout < 1 ? `blur(${(1 - fout) * 6}px)` : "none";
+    $$("[data-in]", el).forEach(x => applyIn(x, lt));
+    counters(el, lt);
+    SPECIAL[id](lt);
+  }
+}
+window.render = render; window.DURATION = DURATION;
+render(parseFloat(new URLSearchParams(location.search).get("t") || "0"));
+</script>
+</body>
+</html>
