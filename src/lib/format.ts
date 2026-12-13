@@ -47,3 +47,10 @@ export function formatMoney(n: number | string | null | undefined, currency = "X
   const s = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: currency === "XOF" ? 0 : 2 }).format(v);
   return `${s} ${currency === "XOF" ? "FCFA" : currency}`;
 }
+
+export function formatSize(bytes: number | null | undefined) {
+  if (!bytes) return "—";
+  if (bytes < 1024) return `${bytes} o`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} Ko`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} Mo`;
+}
