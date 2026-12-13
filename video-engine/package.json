@@ -1,0 +1,35 @@
+{
+  "name": "cours-video-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "validate": "tsx scripts/validate-scenario.ts",
+    "render": "tsx scripts/render.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "stills": "tsx scripts/stills.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/lexend": "^5.3.1",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/paths": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@remotion/shapes": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

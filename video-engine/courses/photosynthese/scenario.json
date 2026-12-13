@@ -1,0 +1,918 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "La photosynthèse",
+    "subject": "SVT",
+    "level": "Seconde",
+    "language": "fr",
+    "format": "standard",
+    "orientation": "landscape",
+    "theme": "lagune",
+    "subtitles": true,
+    "wordsPerMinute": 155
+  },
+  "document": {
+    "fileName": "cours.md",
+    "title": "SVT — Classe de Seconde — La photosynthèse"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title",
+      "kicker": "SVT · Classe de Seconde",
+      "title": "La photosynthèse",
+      "subtitle": "Comment les végétaux fabriquent leur propre matière",
+      "narration": [
+        {
+          "text": "Bonjour ! On révise ensemble ton cours de SVT sur la photosynthèse."
+        },
+        {
+          "text": "Tout vient de ton cours : on le rend simplement plus facile à retenir."
+        }
+      ],
+      "source": {
+        "chapter": "Thème",
+        "pages": [
+          1
+        ],
+        "excerpts": [
+          "Thème : La photosynthèse"
+        ]
+      },
+      "concepts": [
+        "photosynthèse"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "autotrophes",
+      "type": "text",
+      "heading": "Fabriquer sa propre nourriture",
+      "highlights": [
+        "matière organique",
+        "autotrophes"
+      ],
+      "paragraphs": [
+        {
+          "text": "Les êtres vivants ont besoin de matière organique pour se nourrir et construire leur corps.",
+          "cue": 0
+        },
+        {
+          "text": "Les animaux la trouvent dans leur alimentation.",
+          "cue": 1
+        },
+        {
+          "text": "Les végétaux chlorophylliens la fabriquent eux-mêmes : ils sont autotrophes.",
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "Tous les êtres vivants ont besoin de matière organique, pour se nourrir et construire leur corps."
+        },
+        {
+          "text": "Les animaux la trouvent dans leur alimentation."
+        },
+        {
+          "text": "Les végétaux chlorophylliens, eux, la fabriquent eux-mêmes : ils sont autotrophes."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 1",
+        "pages": [
+          1
+        ],
+        "excerpts": [
+          "Les êtres vivants ont besoin de matière organique pour se nourrir et pour construire leur corps.",
+          "Les animaux trouvent cette matière dans leur alimentation.",
+          "Les végétaux chlorophylliens, eux, sont capables de la fabriquer eux-mêmes : on dit qu'ils sont autotrophes."
+        ]
+      },
+      "concepts": [
+        "matière organique",
+        "autotrophe"
+      ],
+      "reformulations": [
+        {
+          "original": "on dit qu'ils sont autotrophes",
+          "reformulated": "ils produisent leur propre nourriture"
+        }
+      ],
+      "transition": "slide",
+      "illustration": "plant"
+    },
+    {
+      "id": "definition",
+      "type": "definition",
+      "term": "La photosynthèse",
+      "definition": "La photosynthèse est le processus par lequel les végétaux chlorophylliens fabriquent de la matière organique à partir de dioxyde de carbone et d'eau, en utilisant l'énergie lumineuse.",
+      "note": "Elle est réalisée par les plantes vertes, les algues et certaines bactéries appelées cyanobactéries.",
+      "noteCue": 2,
+      "narration": [
+        {
+          "text": "Voici la définition de ton cours. La photosynthèse est le processus par lequel les végétaux chlorophylliens fabriquent de la matière organique à partir de dioxyde de carbone et d'eau, en utilisant l'énergie lumineuse."
+        },
+        {
+          "text": "Autrement dit : avec du dioxyde de carbone, de l'eau et de la lumière, la plante fabrique sa matière."
+        },
+        {
+          "text": "Elle est réalisée par les plantes vertes, les algues et certaines bactéries : les cyanobactéries."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 1",
+        "pages": [
+          1
+        ],
+        "excerpts": [
+          "La photosynthèse est le processus par lequel les végétaux chlorophylliens fabriquent de la matière organique à partir de dioxyde de carbone et d'eau, en utilisant l'énergie lumineuse.",
+          "La photosynthèse est réalisée par les plantes vertes, par les algues et par certaines bactéries appelées cyanobactéries."
+        ]
+      },
+      "concepts": [
+        "photosynthèse",
+        "végétaux chlorophylliens",
+        "cyanobactéries"
+      ],
+      "transition": "fade",
+      "reformulations": [
+        {
+          "original": "fabriquent de la matière organique à partir de dioxyde de carbone et d'eau, en utilisant l'énergie lumineuse",
+          "reformulated": "avec du dioxyde de carbone, de l'eau et de la lumière, la plante fabrique sa matière"
+        }
+      ]
+    },
+    {
+      "id": "importance",
+      "type": "diagram",
+      "heading": "Pourquoi est-elle essentielle à la vie sur Terre ?",
+      "center": "Photo­synthèse",
+      "direction": "out",
+      "nodes": [
+        {
+          "label": "Matière organique",
+          "detail": "à la base des chaînes alimentaires",
+          "cue": 1
+        },
+        {
+          "label": "Dioxygène",
+          "detail": "le gaz que respirent la plupart des êtres vivants",
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "Elle est essentielle à la vie sur Terre, pour deux raisons."
+        },
+        {
+          "text": "Elle produit la matière organique, à la base des chaînes alimentaires."
+        },
+        {
+          "text": "Et elle libère du dioxygène, le gaz que respirent la plupart des êtres vivants."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 1",
+        "pages": [
+          1
+        ],
+        "excerpts": [
+          "La photosynthèse est essentielle à la vie sur Terre pour deux raisons",
+          "elle produit la matière organique qui se trouve à la base des chaînes alimentaires",
+          "elle libère du dioxygène, le gaz que respirent la plupart des êtres vivants."
+        ]
+      },
+      "concepts": [
+        "chaînes alimentaires",
+        "dioxygène"
+      ],
+      "transition": "wipe"
+    },
+    {
+      "id": "conditions",
+      "type": "diagram",
+      "heading": "Les quatre conditions nécessaires",
+      "center": "Photo­synthèse",
+      "direction": "in",
+      "nodes": [
+        {
+          "label": "Lumière",
+          "detail": "fournit l'énergie",
+          "cue": 1
+        },
+        {
+          "label": "CO_2",
+          "detail": "prélevé dans l'air",
+          "cue": 2
+        },
+        {
+          "label": "Eau H_2O",
+          "detail": "puisée dans le sol par les racines",
+          "cue": 3
+        },
+        {
+          "label": "Chlorophylle",
+          "detail": "pigment vert qui capte la lumière",
+          "cue": 4
+        }
+      ],
+      "narration": [
+        {
+          "text": "Pour la réaliser, la plante a besoin de quatre éléments."
+        },
+        {
+          "text": "La lumière, qui fournit l'énergie."
+        },
+        {
+          "text": "Le dioxyde de carbone, prélevé dans l'air."
+        },
+        {
+          "text": "L'eau, puisée dans le sol par les racines."
+        },
+        {
+          "text": "Et la chlorophylle, le pigment vert qui capte la lumière. Sans lumière, pas de photosynthèse."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 2",
+        "pages": [
+          2
+        ],
+        "excerpts": [
+          "Pour réaliser la photosynthèse, une plante a besoin de quatre éléments",
+          "de la lumière, qui fournit l'énergie",
+          "du dioxyde de carbone (CO2), prélevé dans l'air",
+          "de l'eau (H2O), puisée dans le sol par les racines",
+          "de la chlorophylle, le pigment vert qui capte la lumière",
+          "Sans lumière, la photosynthèse ne peut pas avoir lieu."
+        ]
+      },
+      "concepts": [
+        "lumière",
+        "dioxyde de carbone",
+        "eau",
+        "chlorophylle"
+      ],
+      "transition": "slide",
+      "reformulations": [
+        {
+          "original": "Sans lumière, la photosynthèse ne peut pas avoir lieu.",
+          "reformulated": "Sans lumière, pas de photosynthèse."
+        }
+      ]
+    },
+    {
+      "id": "plante",
+      "type": "illustration",
+      "heading": "Le trajet de l'eau dans la plante",
+      "illustration": "plant",
+      "caption": "L'eau absorbée par les racines monte jusqu'aux feuilles dans la sève brute.",
+      "labels": [
+        {
+          "text": "Racines",
+          "x": 22,
+          "y": 80,
+          "cue": 0
+        },
+        {
+          "text": "Sève brute",
+          "x": 64,
+          "y": 52,
+          "cue": 1
+        },
+        {
+          "text": "Feuilles",
+          "x": 25,
+          "y": 36,
+          "cue": 1
+        }
+      ],
+      "narration": [
+        {
+          "text": "L'eau est absorbée dans le sol par les racines."
+        },
+        {
+          "text": "Puis elle monte jusqu'aux feuilles, dans la sève brute."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 2",
+        "pages": [
+          2
+        ],
+        "excerpts": [
+          "L'eau absorbée par les racines monte jusqu'aux feuilles dans la sève brute."
+        ]
+      },
+      "concepts": [
+        "racines",
+        "sève brute"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "chloroplastes",
+      "type": "illustration",
+      "heading": "Le lieu : la feuille et ses chloroplastes",
+      "illustration": "cell",
+      "caption": "Dans les cellules chlorophylliennes de la feuille se trouvent de petits organites verts : les chloroplastes. Ils contiennent la chlorophylle.",
+      "labels": [
+        {
+          "text": "Cellule chlorophyllienne",
+          "x": 50,
+          "y": 6,
+          "cue": 1
+        },
+        {
+          "text": "Chloroplaste",
+          "x": 24,
+          "y": 22,
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "La photosynthèse se déroule principalement dans les feuilles."
+        },
+        {
+          "text": "Dans leurs cellules chlorophylliennes, on trouve de petits organites verts."
+        },
+        {
+          "text": "Ce sont les chloroplastes. Ils contiennent la chlorophylle."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 2",
+        "pages": [
+          2
+        ],
+        "excerpts": [
+          "La photosynthèse se déroule principalement dans les feuilles.",
+          "À l'intérieur des cellules chlorophylliennes de la feuille se trouvent de petits organites verts : les chloroplastes. Les chloroplastes contiennent la chlorophylle."
+        ]
+      },
+      "concepts": [
+        "feuille",
+        "cellule chlorophyllienne",
+        "chloroplaste"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "stomates",
+      "type": "definition",
+      "term": "Les stomates",
+      "definition": "Les stomates sont de petites ouvertures situées surtout sur la face inférieure des feuilles ; ils permettent les échanges de gaz entre la feuille et l'air.",
+      "note": "Le dioxyde de carbone entre par les stomates, et le dioxygène produit en sort par les stomates.",
+      "noteCue": 1,
+      "narration": [
+        {
+          "text": "Les gaz passent par les stomates : de petites ouvertures situées surtout sur la face inférieure des feuilles, qui permettent les échanges de gaz avec l'air."
+        },
+        {
+          "text": "Le dioxyde de carbone entre par les stomates, et le dioxygène produit en sort."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 2",
+        "pages": [
+          2
+        ],
+        "excerpts": [
+          "Les stomates sont de petites ouvertures situées surtout sur la face inférieure des feuilles ; ils permettent les échanges de gaz entre la feuille et l'air.",
+          "Le dioxyde de carbone entre dans la feuille par les stomates, et le dioxygène produit en sort par les stomates."
+        ]
+      },
+      "concepts": [
+        "stomates",
+        "échanges gazeux"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "equation",
+      "type": "formula",
+      "heading": "L'équation bilan",
+      "formula": "6 CO_2 + 6 H_2O -> C_6H_{12}O_6 + 6 O_2",
+      "legend": [
+        {
+          "symbol": "CO_2",
+          "meaning": "dioxyde de carbone",
+          "cue": 1
+        },
+        {
+          "symbol": "H_2O",
+          "meaning": "eau",
+          "cue": 1
+        },
+        {
+          "symbol": "C_6H_{12}O_6",
+          "meaning": "glucose",
+          "cue": 2
+        },
+        {
+          "symbol": "O_2",
+          "meaning": "dioxygène",
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "Ton cours résume tout par une équation bilan."
+        },
+        {
+          "text": "Six molécules de dioxyde de carbone et six molécules d'eau…"
+        },
+        {
+          "text": "…donnent, grâce à l'énergie lumineuse, une molécule de glucose et six molécules de dioxygène."
+        },
+        {
+          "text": "Ce glucose est utilisé tout de suite, ou stocké sous forme d'amidon."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 3",
+        "pages": [
+          3
+        ],
+        "excerpts": [
+          "6 CO2 + 6 H2O → C6H12O6 + 6 O2",
+          "Six molécules de dioxyde de carbone et six molécules d'eau donnent, grâce à l'énergie lumineuse, une molécule de glucose (C6H12O6) et six molécules de dioxygène (O2).",
+          "Le glucose produit peut être utilisé immédiatement par la plante ou stocké sous forme d'amidon."
+        ]
+      },
+      "concepts": [
+        "équation bilan",
+        "glucose",
+        "amidon"
+      ],
+      "transition": "wipe"
+    },
+    {
+      "id": "analogie",
+      "type": "text",
+      "heading": "Une image pour retenir l'équation",
+      "highlights": [
+        "ingrédients",
+        "énergie",
+        "glucose"
+      ],
+      "paragraphs": [
+        {
+          "text": "Les ingrédients : dioxyde de carbone et eau.",
+          "cue": 1
+        },
+        {
+          "text": "L'énergie : la lumière.",
+          "cue": 2
+        },
+        {
+          "text": "Le résultat : du glucose, et du dioxygène qui est libéré.",
+          "cue": 3
+        }
+      ],
+      "narration": [
+        {
+          "text": "Une image pour t'aider, qui n'est pas dans ton cours : c'est un peu comme une cuisine."
+        },
+        {
+          "text": "Les ingrédients : le dioxyde de carbone et l'eau."
+        },
+        {
+          "text": "L'énergie qui fait cuire : la lumière."
+        },
+        {
+          "text": "Le plat : le glucose, avec du dioxygène qui s'échappe."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 3",
+        "pages": [
+          3
+        ],
+        "excerpts": [
+          "Six molécules de dioxyde de carbone et six molécules d'eau donnent, grâce à l'énergie lumineuse, une molécule de glucose"
+        ]
+      },
+      "concepts": [
+        "équation bilan"
+      ],
+      "analogies": [
+        "La feuille comparée à une cuisine : ingrédients (CO2 et eau), énergie (lumière), plat (glucose)."
+      ],
+      "transition": "slide",
+      "illustration": "leaf"
+    },
+    {
+      "id": "phases",
+      "type": "process",
+      "heading": "Les deux phases, dans le chloroplaste",
+      "steps": [
+        {
+          "label": "Phase claire",
+          "detail": "dans les thylakoïdes : la chlorophylle capte l'énergie lumineuse, l'eau est décomposée, le dioxygène est libéré",
+          "cue": 1
+        },
+        {
+          "label": "Phase sombre (cycle de Calvin)",
+          "detail": "dans le stroma : le dioxyde de carbone est fixé et le glucose est fabriqué",
+          "cue": 3
+        }
+      ],
+      "narration": [
+        {
+          "text": "Elle se déroule en deux phases, dans le chloroplaste."
+        },
+        {
+          "text": "D'abord la phase claire, ou phase photochimique, dans les thylakoïdes."
+        },
+        {
+          "text": "La chlorophylle y capte l'énergie lumineuse, l'eau est décomposée et le dioxygène est libéré."
+        },
+        {
+          "text": "Puis la phase sombre, ou cycle de Calvin, dans le stroma : le dioxyde de carbone est fixé et le glucose est fabriqué."
+        },
+        {
+          "text": "Ton cours ne détaille pas leurs réactions chimiques : retiens leur lieu et leur rôle."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 3",
+        "pages": [
+          3
+        ],
+        "excerpts": [
+          "La photosynthèse se déroule en deux phases dans le chloroplaste",
+          "La phase claire (ou phase photochimique) a lieu dans les thylakoïdes. La chlorophylle capte l'énergie lumineuse, l'eau est décomposée et le dioxygène est libéré.",
+          "La phase sombre (ou cycle de Calvin) a lieu dans le stroma. Le dioxyde de carbone est fixé et le glucose est fabriqué."
+        ]
+      },
+      "concepts": [
+        "phase claire",
+        "phase sombre",
+        "thylakoïdes",
+        "stroma",
+        "cycle de Calvin"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "air",
+      "type": "statistics",
+      "heading": "Le dioxyde de carbone dans l'air",
+      "display": "bars",
+      "stats": [
+        {
+          "value": 78,
+          "display": "78 %",
+          "label": "Diazote",
+          "cue": 1
+        },
+        {
+          "value": 21,
+          "display": "21 %",
+          "label": "Dioxygène",
+          "cue": 1
+        },
+        {
+          "value": 0.04,
+          "display": "0,04 %",
+          "label": "Dioxyde de carbone",
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "Ce dioxyde de carbone, la plante le prend dans l'air."
+        },
+        {
+          "text": "L'air contient environ 78 % de diazote et 21 % de dioxygène…"
+        },
+        {
+          "text": "…et seulement 0,04 % de dioxyde de carbone."
+        },
+        {
+          "text": "C'est très peu, et pourtant c'est bien dans l'air que les plantes le trouvent."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 3",
+        "pages": [
+          3
+        ],
+        "excerpts": [
+          "L'air est composé d'environ 78 % de diazote, 21 % de dioxygène et seulement 0,04 % de dioxyde de carbone.",
+          "Malgré cette très faible proportion, c'est dans l'air que les plantes trouvent le dioxyde de carbone dont elles ont besoin."
+        ]
+      },
+      "concepts": [
+        "composition de l'air"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "comparaison",
+      "type": "comparison",
+      "heading": "Ne pas confondre : photosynthèse et respiration",
+      "left": "Photosynthèse",
+      "right": "Respiration",
+      "rows": [
+        {
+          "criterion": "Lieu dans la cellule",
+          "left": "Chloroplastes",
+          "right": "Mitochondries",
+          "cue": 1
+        },
+        {
+          "criterion": "Moment",
+          "left": "Uniquement à la lumière",
+          "right": "Le jour et la nuit",
+          "cue": 2
+        },
+        {
+          "criterion": "Gaz absorbé",
+          "left": "Dioxyde de carbone",
+          "right": "Dioxygène",
+          "cue": 3
+        },
+        {
+          "criterion": "Gaz rejeté",
+          "left": "Dioxygène",
+          "right": "Dioxyde de carbone",
+          "cue": 3
+        },
+        {
+          "criterion": "Énergie",
+          "left": "Stockée dans la matière organique",
+          "right": "Libérée à partir de la matière organique",
+          "cue": 4
+        }
+      ],
+      "narration": [
+        {
+          "text": "Piège classique : les plantes réalisent aussi la respiration. Il ne faut pas confondre les deux."
+        },
+        {
+          "text": "La photosynthèse se fait dans les chloroplastes ; la respiration, dans les mitochondries."
+        },
+        {
+          "text": "La photosynthèse, uniquement à la lumière ; la respiration, le jour et la nuit."
+        },
+        {
+          "text": "Pour les gaz, c'est l'inverse : la photosynthèse absorbe du dioxyde de carbone et rejette du dioxygène ; la respiration fait le contraire."
+        },
+        {
+          "text": "Enfin, la photosynthèse stocke l'énergie dans la matière organique ; la respiration la libère."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 4",
+        "pages": [
+          4
+        ],
+        "excerpts": [
+          "Les plantes réalisent aussi la respiration, comme tous les êtres vivants. Il ne faut pas confondre ces deux phénomènes.",
+          "Lieu dans la cellule | Chloroplastes | Mitochondries",
+          "Moment | Uniquement à la lumière | Le jour et la nuit",
+          "Gaz absorbé | Dioxyde de carbone | Dioxygène",
+          "Gaz rejeté | Dioxygène | Dioxyde de carbone",
+          "Énergie | Stockée dans la matière organique | Libérée à partir de la matière organique"
+        ]
+      },
+      "concepts": [
+        "respiration",
+        "mitochondries"
+      ],
+      "transition": "wipe"
+    },
+    {
+      "id": "exemple",
+      "type": "text",
+      "heading": "Exemple : une plante dans le noir",
+      "highlights": [
+        "lumière"
+      ],
+      "paragraphs": [
+        {
+          "text": "Une plante est placée dans une pièce sans aucune lumière.",
+          "cue": 0
+        },
+        {
+          "text": "Sans lumière, la photosynthèse ne peut pas avoir lieu.",
+          "cue": 1
+        },
+        {
+          "text": "Mais sa respiration, elle, continue le jour et la nuit.",
+          "cue": 2
+        }
+      ],
+      "narration": [
+        {
+          "text": "Imaginons un exemple fictif : une plante placée dans une pièce sans aucune lumière."
+        },
+        {
+          "text": "Sans lumière, pas de photosynthèse : elle ne fabrique plus de matière organique."
+        },
+        {
+          "text": "Mais sa respiration continue, puisqu'elle a lieu le jour et la nuit."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitres 2 et 4",
+        "pages": [
+          2,
+          4
+        ],
+        "excerpts": [
+          "Sans lumière, la photosynthèse ne peut pas avoir lieu.",
+          "Le jour et la nuit"
+        ]
+      },
+      "concepts": [
+        "lumière",
+        "respiration"
+      ],
+      "fictionalExamples": [
+        "Une plante placée dans une pièce sans aucune lumière."
+      ],
+      "transition": "slide",
+      "reformulations": [
+        {
+          "original": "Sans lumière, la photosynthèse ne peut pas avoir lieu.",
+          "reformulated": "Sans lumière, pas de photosynthèse."
+        }
+      ],
+      "illustration": "plant",
+      "illustrationDim": true
+    },
+    {
+      "id": "histoire",
+      "type": "timeline",
+      "heading": "Quelques étapes de la découverte",
+      "events": [
+        {
+          "date": "1648",
+          "label": "Van Helmont",
+          "detail": "Expérience du saule : la masse gagnée par l'arbre ne vient pas du sol.",
+          "cue": 1
+        },
+        {
+          "date": "1771",
+          "label": "Joseph Priestley",
+          "detail": "Une plante « restaure » un air où une bougie s'est éteinte.",
+          "cue": 2
+        },
+        {
+          "date": "1779",
+          "label": "Jan Ingenhousz",
+          "detail": "La lumière est nécessaire ; seules les parties vertes produisent du dioxygène.",
+          "cue": 3
+        },
+        {
+          "date": "1961",
+          "label": "Melvin Calvin",
+          "detail": "Prix Nobel de chimie pour ses travaux sur la fixation du dioxyde de carbone.",
+          "cue": 4
+        }
+      ],
+      "narration": [
+        {
+          "text": "Ton cours cite quelques étapes de la découverte."
+        },
+        {
+          "text": "En 1648, Van Helmont, avec l'expérience du saule, montre que la masse gagnée par l'arbre ne provient pas du sol."
+        },
+        {
+          "text": "En 1771, Joseph Priestley observe qu'une plante restaure un air où une bougie s'est éteinte."
+        },
+        {
+          "text": "En 1779, Jan Ingenhousz montre que la lumière est nécessaire, et que seules les parties vertes produisent du dioxygène."
+        },
+        {
+          "text": "En 1961, Melvin Calvin reçoit le prix Nobel de chimie pour ses travaux sur la fixation du dioxyde de carbone."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitre 4",
+        "pages": [
+          4
+        ],
+        "excerpts": [
+          "1648 : Van Helmont montre, avec l'expérience du saule, que la masse gagnée par l'arbre ne provient pas du sol.",
+          "1771 : Joseph Priestley observe qu'une plante « restaure » un air dans lequel une bougie s'est éteinte.",
+          "1779 : Jan Ingenhousz montre que la lumière est nécessaire et que seules les parties vertes de la plante produisent du dioxygène.",
+          "1961 : Melvin Calvin reçoit le prix Nobel de chimie pour ses travaux sur la fixation du dioxyde de carbone."
+        ]
+      },
+      "concepts": [
+        "histoire des sciences"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "question": "Dans quel organite se déroule la photosynthèse ?",
+      "options": [
+        "La mitochondrie",
+        "Le chloroplaste",
+        "Le noyau",
+        "La vacuole"
+      ],
+      "answerIndex": 1,
+      "explanation": "Les chloroplastes contiennent la chlorophylle ; les mitochondries, elles, sont le lieu de la respiration.",
+      "revealCue": 2,
+      "narration": [
+        {
+          "text": "Petit quiz : dans quel organite se déroule la photosynthèse ?"
+        },
+        {
+          "text": "La mitochondrie, le chloroplaste, le noyau ou la vacuole ? Réfléchis bien…"
+        },
+        {
+          "text": "Réponse : le chloroplaste ! La mitochondrie, elle, est le lieu de la respiration."
+        }
+      ],
+      "source": {
+        "chapter": "Chapitres 3 et 4",
+        "pages": [
+          3,
+          4
+        ],
+        "excerpts": [
+          "La photosynthèse se déroule en deux phases dans le chloroplaste",
+          "Lieu dans la cellule | Chloroplastes | Mitochondries"
+        ]
+      },
+      "concepts": [
+        "chloroplaste",
+        "mitochondrie"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "resume",
+      "type": "summary",
+      "heading": "À retenir",
+      "points": [
+        {
+          "text": "La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière organique.",
+          "cue": 1
+        },
+        {
+          "text": "Elle a besoin de lumière, de dioxyde de carbone, d'eau et de chlorophylle.",
+          "cue": 2
+        },
+        {
+          "text": "Elle se déroule dans les chloroplastes des cellules des feuilles.",
+          "cue": 3
+        },
+        {
+          "text": "Elle produit du glucose et libère du dioxygène.",
+          "cue": 4
+        },
+        {
+          "text": "La respiration est différente : elle consomme du dioxygène et rejette du dioxyde de carbone.",
+          "cue": 5
+        }
+      ],
+      "narration": [
+        {
+          "text": "À retenir."
+        },
+        {
+          "text": "La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière organique."
+        },
+        {
+          "text": "Elle a besoin de lumière, de dioxyde de carbone, d'eau et de chlorophylle."
+        },
+        {
+          "text": "Elle se déroule dans les chloroplastes des cellules des feuilles."
+        },
+        {
+          "text": "Elle produit du glucose et libère du dioxygène."
+        },
+        {
+          "text": "La respiration, elle, consomme du dioxygène et rejette du dioxyde de carbone. Bravo, tu as révisé tout ton cours !"
+        }
+      ],
+      "source": {
+        "chapter": "À retenir",
+        "pages": [
+          4
+        ],
+        "excerpts": [
+          "La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière organique.",
+          "Elle a besoin de lumière, de dioxyde de carbone, d'eau et de chlorophylle.",
+          "Elle se déroule dans les chloroplastes des cellules des feuilles.",
+          "Elle produit du glucose et libère du dioxygène.",
+          "La respiration est un phénomène différent : elle consomme du dioxygène et rejette du dioxyde de carbone."
+        ]
+      },
+      "concepts": [
+        "synthèse"
+      ],
+      "transition": "fade"
+    }
+  ]
+}
