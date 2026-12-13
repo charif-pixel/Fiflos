@@ -215,6 +215,126 @@ const Globe: React.FC<Props> = ({ progress, frame, theme }) => {
   );
 };
 
+
+const Calendar: React.FC<Props> = ({ progress, frame, theme }) => {
+  const frameP = seg(progress, 0, 3);
+  const cells = Array.from({ length: 12 });
+  const active = Math.floor((frame / 18) % 12);
+  return (
+    <g>
+      <Draw d="M 50 80 Q 50 60 70 60 L 330 60 Q 350 60 350 80 L 350 340 Q 350 360 330 360 L 70 360 Q 50 360 50 340 Z" p={frameP} stroke={theme.ink} w={6} fill={theme.surface} fillP={seg(progress, 1, 3)} />
+      <rect x={50} y={60} width={300} height={60 * seg(progress, 1, 3)} rx={18} fill={theme.accent} />
+      {[120, 280].map((x) => (
+        <rect key={x} x={x - 7} y={40} width={14} height={45} rx={7} fill={theme.ink} opacity={frameP} />
+      ))}
+      {cells.map((_, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const p = seg(progress, 1.5 + i * 0.08, 3);
+        const isEdge = i === 0 || i === 11;
+        const on = i <= active;
+        return (
+          <rect
+            key={i}
+            x={72 + col * 66}
+            y={140 + row * 68}
+            width={56}
+            height={54}
+            rx={10}
+            fill={isEdge ? theme.accent2 : on ? `${theme.accent}55` : theme.line}
+            opacity={p}
+            transform={`translate(${(1 - p) * 10} 0)`}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+const Scale: React.FC<Props> = ({ progress, frame, theme }) => {
+  const tilt = Math.sin(frame / 30) * 6 * seg(progress, 2, 3);
+  return (
+    <g>
+      <Draw d="M 200 340 L 200 90" p={seg(progress, 0, 3)} stroke={theme.ink} w={10} />
+      <Draw d="M 130 350 L 270 350" p={seg(progress, 0, 3)} stroke={theme.ink} w={14} />
+      <circle cx={200} cy={85} r={14 * seg(progress, 0.5, 3)} fill={theme.accent2} />
+      <g transform={`rotate(${tilt} 200 100)`} opacity={seg(progress, 1, 3)}>
+        <line x1={70} y1={100} x2={330} y2={100} stroke={theme.ink} strokeWidth={8} strokeLinecap="round" />
+        {[70, 330].map((x, i) => (
+          <g key={x} transform={`rotate(${-tilt} ${x} 100)`}>
+            <line x1={x} y1={100} x2={x - 40} y2={200} stroke={theme.muted} strokeWidth={3} />
+            <line x1={x} y1={100} x2={x + 40} y2={200} stroke={theme.muted} strokeWidth={3} />
+            <path d={`M ${x - 55} 200 Q ${x} 245 ${x + 55} 200 Z`} fill={i === 0 ? theme.accent : theme.accent3} />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+
+const Coins: React.FC<Props> = ({ progress, frame, theme }) => {
+  const stacks = [
+    [110, 5],
+    [200, 8],
+    [290, 3],
+  ];
+  return (
+    <g>
+      {stacks.map(([x, n], si) =>
+        Array.from({ length: n }).map((_, k) => {
+          const p = seg(progress, si * 0.6 + k * 0.12, 3);
+          const y = 320 - k * 24 - (1 - p) * 60;
+          return (
+            <g key={`${si}-${k}`} opacity={p}>
+              <ellipse cx={x} cy={y + 8} rx={50} ry={16} fill="#B7791F" />
+              <ellipse cx={x} cy={y} rx={50} ry={16} fill={SUN} />
+              <ellipse cx={x} cy={y} rx={32} ry={9} fill="none" stroke="#B7791F" strokeWidth={3} />
+            </g>
+          );
+        }),
+      )}
+      <g opacity={seg(progress, 2.4, 3)} transform={`translate(0 ${Math.sin(frame / 15) * 6})`}>
+        <circle cx={300} cy={110} r={44} fill={theme.accent} />
+        <text x={300} y={126} textAnchor="middle" fontSize={46} fontWeight={800} fill="#fff" fontFamily="Lexend, sans-serif">
+          F
+        </text>
+      </g>
+    </g>
+  );
+};
+
+const DocumentArt: React.FC<Props> = ({ progress, frame, theme }) => {
+  return (
+    <g>
+      <Draw d="M 90 40 L 260 40 L 320 100 L 320 360 L 90 360 Z" p={seg(progress, 0, 3)} stroke={theme.ink} w={6} fill={theme.surface} fillP={seg(progress, 0.8, 3)} />
+      <Draw d="M 260 40 L 260 100 L 320 100" p={seg(progress, 0.6, 3)} stroke={theme.ink} w={6} />
+      <rect x={120} y={80} width={110 * seg(progress, 1, 3)} height={14} rx={7} fill={theme.accent} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect key={i} x={120} y={125 + i * 30} width={(i % 3 === 2 ? 120 : 170) * seg(progress, 1.3 + i * 0.12, 3)} height={10} rx={5} fill={theme.line} />
+      ))}
+      <g opacity={seg(progress, 2.3, 3)} transform={`rotate(${-12 + Math.sin(frame / 20) * 2} 265 310)`}>
+        <circle cx={265} cy={310} r={42} fill="none" stroke={theme.accent2} strokeWidth={6} />
+        <circle cx={265} cy={310} r={30} fill={`${theme.accent2}33`} />
+        <path d="M 250 310 l 10 10 l 20 -22" stroke={theme.accent2} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </g>
+  );
+};
+
+const Parliament: React.FC<Props> = ({ progress, theme }) => {
+  return (
+    <g>
+      <Draw d="M 60 150 L 200 70 L 340 150 Z" p={seg(progress, 0, 3)} stroke={theme.ink} w={6} fill={theme.accent} fillP={seg(progress, 1, 3)} />
+      <rect x={70} y={150} width={260} height={18 * seg(progress, 0.8, 3)} fill={theme.ink} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={92 + i * 50} y={180} width={22} height={130 * seg(progress, 1.2 + i * 0.15, 3)} rx={4} fill={theme.muted} />
+      ))}
+      <rect x={55} y={315} width={290} height={20 * seg(progress, 2, 3)} rx={4} fill={theme.ink} />
+      <rect x={40} y={340} width={320} height={20 * seg(progress, 2.2, 3)} rx={4} fill={theme.ink} />
+    </g>
+  );
+};
+
 const MAP: Record<(typeof ILLUSTRATIONS)[number], React.FC<Props>> = {
   leaf: Leaf,
   plant: Plant,
@@ -224,6 +344,11 @@ const MAP: Record<(typeof ILLUSTRATIONS)[number], React.FC<Props>> = {
   book: Book,
   flask: Flask,
   globe: Globe,
+  calendar: Calendar,
+  scale: Scale,
+  coins: Coins,
+  document: DocumentArt,
+  parliament: Parliament,
 };
 
 export const Illustration: React.FC<{ name: (typeof ILLUSTRATIONS)[number]; progress: number; theme: Theme; size: number }> = ({ name, progress, theme, size }) => {

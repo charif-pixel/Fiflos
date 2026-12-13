@@ -16,7 +16,7 @@ if (theme) scenario.meta.theme = theme as never;
 const serveUrl = await bundle({ entryPoint: resolve("src/index.ts") });
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE ?? null;
 const composition = await selectComposition({ serveUrl, id: "CourseVideo", inputProps: { scenario }, browserExecutable });
-const out = resolve("out/stills", `${orientation}-${scenario.meta.theme}`);
+const out = resolve("out/stills", `${dir.split("/").filter(Boolean).pop()!.replace(/\.json$/, "")}-${orientation}-${scenario.meta.theme}`);
 mkdirSync(out, { recursive: true });
 for (const s of r.timeline!.scenes) {
   const last = s.segments[s.segments.length - 1];

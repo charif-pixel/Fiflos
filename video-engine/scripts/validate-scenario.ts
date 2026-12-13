@@ -5,13 +5,15 @@
  * et `scenario.json`. Code de sortie 1 si une erreur de fidélité est trouvée.
  */
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { parseScenario } from "../src/scenario/schema";
 import { checkFidelity } from "../src/scenario/fidelity";
 import { computeTimeline } from "../src/scenario/timing";
 
-export function validateCourseDir(dir: string) {
-  const raw = JSON.parse(readFileSync(join(dir, "scenario.json"), "utf8"));
+export function validateCourseDir(target: string) {
+  const isFile = target.endsWith(".json");
+  const dir = isFile ? dirname(target) : target;
+  const raw = JSON.parse(readFileSync(isFile ? target : join(dir, "scenario.json"), "utf8"));
   const parsed = parseScenario(raw);
   if (!parsed.ok) return { ok: false as const, schemaErrors: parsed.errors };
   const source = readFileSync(join(dir, "cours.md"), "utf8");

@@ -26,7 +26,7 @@ if (theme) scenario.meta.theme = theme as typeof scenario.meta.theme;
 const frames = flag("frames")?.split("-").map(Number) as [number, number] | undefined;
 const outDir = resolve("out");
 mkdirSync(outDir, { recursive: true });
-const name = `${dir.split("/").filter(Boolean).pop()}-${scenario.meta.orientation}-${scenario.meta.theme}${frames ? `-${frames.join("_")}` : ""}.mp4`;
+const name = `${dir.split("/").filter(Boolean).pop()!.replace(/\.json$/, "")}-${scenario.meta.orientation}-${scenario.meta.theme}${frames ? `-${frames.join("_")}` : ""}.mp4`;
 const output = join(outDir, name);
 
 const started = Date.now();

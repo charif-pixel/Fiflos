@@ -67,6 +67,34 @@ const SourceBadge: React.FC = () => {
   );
 };
 
+/**
+ * Découpe une phrase en morceaux courts (2 lignes maximum à l'écran), coupés
+ * de préférence après une ponctuation. Chaque morceau reste affiché pendant
+ * une part de la durée proportionnelle à sa longueur.
+ */
+export function subtitleChunks(text: string, maxChars: number): string[] {
+  if (text.length <= maxChars) return [text];
+  const words = text.split(/\s+/);
+  const chunks: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (next.length > maxChars && cur) {
+      chunks.push(cur);
+      cur = w;
+    } else {
+      cur = next;
+      // coupe naturelle après une ponctuation forte si le morceau est déjà bien rempli
+      if (/[.;:!?]$/.test(w) && cur.length > maxChars * 0.55) {
+        chunks.push(cur);
+        cur = "";
+      }
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
 const Subtitles: React.FC = () => {
   const { timing } = useScene();
   const theme = useTheme();
@@ -80,6 +108,18 @@ const Subtitles: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  const chunks = subtitleChunks(seg.text, portrait ? 70 : 110);
+  const total = chunks.reduce((n, c) => n + c.length, 0);
+  const elapsed = (frame - seg.from) / Math.max(1, seg.duration);
+  let acc = 0;
+  let chunk = chunks[chunks.length - 1];
+  for (const c of chunks) {
+    acc += c.length / total;
+    if (elapsed < acc) {
+      chunk = c;
+      break;
+    }
+  }
   return (
     <div
       style={{
@@ -105,7 +145,7 @@ const Subtitles: React.FC = () => {
           maxWidth: "100%",
         }}
       >
-        {seg.text}
+        {chunk}
       </div>
     </div>
   );

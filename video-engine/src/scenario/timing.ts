@@ -77,7 +77,8 @@ export function cueFrame(timing: Pick<SceneTiming, "segments">, cue: number | un
 
 /** Plages de durée cibles par format (en secondes). */
 export const FORMAT_RANGES: Record<Scenario["meta"]["format"], [number, number]> = {
-  flash: [120, 200],
-  standard: [240, 360],
-  approfondi: [480, 720],
+  // plages contiguës : Flash 2–3,5 min, Standard ≈ 5 min, Approfondi ≈ 10 min
+  flash: [120, 210],
+  standard: [210, 390],
+  approfondi: [390, 720],
 };

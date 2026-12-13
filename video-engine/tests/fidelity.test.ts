@@ -94,3 +94,14 @@ describe("outils", () => {
     expect(parseScenario(copy).ok).toBe(false);
   });
 });
+
+import { subtitleChunks } from "../src/components/SceneShell";
+describe("sous-titres", () => {
+  it("découpe les phrases longues sans perdre de mots", () => {
+    const t = "Retiens : avec les douzièmes, les administrations reçoivent chaque mois le douzième de leur dotation de l'année précédente. Et les lois rectificatives sont obligatoirement soumises à la ratification du Parlement.";
+    const c = subtitleChunks(t, 110);
+    expect(c.length).toBeGreaterThan(1);
+    expect(c.every((x) => x.length <= 110)).toBe(true);
+    expect(c.join(" ")).toBe(t);
+  });
+});

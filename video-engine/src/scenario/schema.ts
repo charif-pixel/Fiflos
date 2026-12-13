@@ -10,6 +10,8 @@ import { z } from "zod";
 
 const nonEmpty = z.string().trim().min(1);
 
+export const ILLUSTRATIONS = ["leaf", "plant", "sun", "cell", "chloroplast", "book", "flask", "globe", "calendar", "scale", "coins", "document", "parliament"] as const;
+
 /** Un segment de narration = une phrase (ou un groupe court) dite par la voix off. */
 export const NarrationSegmentSchema = z.object({
   text: nonEmpty,
@@ -68,7 +70,7 @@ export const TextSceneSchema = z.object({
   /** Mots surlignés dans les paragraphes. */
   highlights: z.array(nonEmpty).default([]),
   /** Illustration décorative facultative à côté du texte. */
-  illustration: z.enum(["leaf", "plant", "sun", "cell", "chloroplast", "book", "flask", "globe"]).optional(),
+  illustration: z.enum(ILLUSTRATIONS).optional(),
   /** Illustration assombrie (ex. « dans le noir »). */
   illustrationDim: z.boolean().default(false),
 });
@@ -163,7 +165,6 @@ export const ProcessSceneSchema = z.object({
     .max(6),
 });
 
-export const ILLUSTRATIONS = ["leaf", "plant", "sun", "cell", "chloroplast", "book", "flask", "globe"] as const;
 
 export const IllustrationSceneSchema = z.object({
   ...sceneBase,

@@ -44,8 +44,17 @@ export function normalize(s: string): string {
     .replace(/[  ]/g, " ")
     .replace(/[*_#>]/g, " ") // balisage markdown du document source
     .replace(/\s+/g, " ")
+    // espaces parasites des PDF : « 1997 , », « 2014- 336 », « ( 01 ) »
+    .replace(/\s+([,.;:!?)\]"])/g, "$1")
+    .replace(/([(\["])\s+/g, "$1")
+    .replace(/(\p{L}|\d)-\s+/gu, "$1-")
     .trim()
     .toLowerCase();
+}
+
+/** Sans accents : « État » et « Etat » sont le même mot pour la recherche de noms propres. */
+function fold(s: string): string {
+  return s.normalize("NFD").replace(/\p{M}/gu, "");
 }
 
 /** Extrait les nombres (« 0,04 », « 1779 », « 21 ») en normalisant la virgule décimale. */
@@ -55,7 +64,7 @@ export function extractNumbers(s: string): string[] {
 }
 
 const STOP_CAPS = new Set(
-  "Le La Les Un Une Des Du De Et En Au Aux Ce Cette Ces Il Elle Ils Elles On Nous Vous Je Tu Dans Pour Par Sur Avec Sans Mais Ou Donc Or Ni Car Quand Comme Si Alors Ainsi Enfin Puis Ensuite Retenez Retiens Imaginons Imaginez Voici Voilà Exemple Question Réponse Bonne Vrai Faux Résumé Source Chapitre Page Oui Non Quelle Quel Quels Quelles Qui Que Quoi Pourquoi Comment Où Tout Tous Toute Toutes Chaque Première Premier Deuxième Troisième Dernière Dernier Selon Maintenant Rappelle Rappelez Regardons Voyons Observe Observons Attention Notre Votre Ton Ta Tes Son Sa Ses Leur Leurs Cela Ceci Ça".split(
+  "Le La Les Un Une Des Du De Et En Au Aux Ce Cette Ces Il Elle Ils Elles On Nous Vous Je Tu Dans Pour Par Sur Avec Sans Mais Ou Donc Or Ni Car Quand Comme Si Alors Ainsi Enfin Puis Ensuite Retenez Retiens Imaginons Imaginez Voici Voilà Exemple Question Réponse Bonne Vrai Faux Résumé Source Chapitre Page Oui Non Quelle Quel Quels Quelles Qui Que Quoi Pourquoi Comment Où Tout Tous Toute Toutes Chaque Première Premier Deuxième Troisième Dernière Dernier Selon Maintenant Rappelle Rappelez Regardons Voyons Observe Observons Attention Notre Votre Ton Ta Tes Son Sa Ses Leur Leurs Cela Ceci Ça Vidéo Bonjour Bravo Récapitulons Rendez-vous Dernière Passons Commençons Concrètement Rappel Petit".split(
     " ",
   ),
 );
@@ -126,7 +135,7 @@ export function checkFidelity(scenario: Scenario, sourceText: string): FidelityR
   const doc = parseSourceDocument(sourceText);
   const normDoc = normalize(doc.fullText);
   const docNumbers = new Set(extractNumbers(doc.fullText));
-  const docLower = normDoc;
+  const docLower = fold(normDoc);
   const issues: FidelityIssue[] = [];
   const err = (sceneId: string | undefined, message: string) => issues.push({ level: "error", sceneId, message });
   const warn = (sceneId: string | undefined, message: string) => issues.push({ level: "warning", sceneId, message });
@@ -141,7 +150,9 @@ export function checkFidelity(scenario: Scenario, sourceText: string): FidelityR
         err(id, `Passage introuvable dans le cours : « ${ex.slice(0, 90)}… »`);
         continue;
       }
-      const onDeclaredPage = scene.source.pages.some((p) => normalize(doc.pages.get(p) ?? "").includes(n));
+      const declared = [...scene.source.pages].sort((a, b) => a - b);
+      const joined = normalize(declared.map((p) => doc.pages.get(p) ?? "").join(" "));
+      const onDeclaredPage = declared.some((p) => normalize(doc.pages.get(p) ?? "").includes(n)) || joined.includes(n);
       if (doc.pages.size > 1 && !onDeclaredPage) {
         warn(id, `Le passage « ${ex.slice(0, 60)}… » n'est pas sur la/les page(s) ${scene.source.pages.join(", ")}.`);
       }
@@ -175,10 +186,10 @@ export function checkFidelity(scenario: Scenario, sourceText: string): FidelityR
     }
 
     // 5. Noms propres : doivent apparaître dans le cours.
-    const fictionLower = normalize(fictionText);
+    const fictionLower = fold(normalize(fictionText));
     for (const text of [...spoken, ...shown]) {
       for (const name of properNounCandidates(text)) {
-        const n = normalize(name);
+        const n = fold(normalize(name));
         if (!docLower.includes(n) && !fictionLower.includes(n)) {
           warn(id, `Nom propre ou terme « ${name} » absent du cours : à vérifier.`);
         }
